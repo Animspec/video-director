@@ -40,7 +40,15 @@ The root project.json is the editor session. The production file names future se
 
 ## Development
 
-Use Node 24. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. GitHub Pages serves the built docs/ directory from main. Rebuild before committing changes. To refresh public templates after changing the sample, run `npm run templates`. Keep llm.txt identical to llms.txt.
+Use Node 24. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Vite writes the site to docs/ on main. GitHub Pages serves a copy of that directory at the root of the gh-pages branch. Rebuild and commit before publishing. To refresh public templates after changing the sample, run `npm run templates`. Keep llm.txt identical to llms.txt.
+
+To publish a reviewed build, verify that the gh-pages branch still contains the last published build. Push the contents of docs/ in a new commit on that branch. Use a regular fast-forward push so a concurrent update stops publication.
+
+```sh
+git fetch origin gh-pages
+site=$(git commit-tree HEAD:docs -p origin/gh-pages -m "Publish Video Director build")
+git push origin "$site:refs/heads/gh-pages"
+```
 
 For integration tests, clone animspec-skills beside this repository and install its locked dependencies. Run `SKILLS=../animspec-skills/skills npm test`. Tests compare both cast and cast-free exports to the official CLI handoff and run the production check. Test approvals are synthetic fixtures only.
 
