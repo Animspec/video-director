@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "title": "Untitled film",
+  "brief": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "concept": "",
+  "statement": "",
+  "motif": "",
+  "colour": "#ff9955",
+  "directions": [
+    {
+      "name": "Cinematic journey",
+      "groups": [
+        "places",
+        "camera",
+        "atmosphere"
+      ],
+      "skill": "music-video",
+      "idea": "Follow the light across sweeping landscapes. Cut to small details when the mood changes."
+    },
+    {
+      "name": "Pixel quest",
+      "groups": [
+        "performers",
+        "places"
+      ],
+      "skill": "pixel-sprite",
+      "idea": "Stage the journey as side-scrolling pixel scenes with a tiny traveler and a changing sky."
+    },
+    {
+      "name": "Ink and echoes",
+      "groups": [
+        "comic language",
+        "words"
+      ],
+      "skill": "comic",
+      "idea": "Use inked panels and hand lettering. Let each sound open a new panel."
+    }
+  ],
+  "selected": -1,
+  "cast": [],
+  "shots": [
+    {
+      "name": "New shot",
+      "duration": 5,
+      "visual": "",
+      "sound": "",
+      "frame": "Wide shot",
+      "move": "Static",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [],
+      "art": ""
+    }
+  ],
+  "pick": "",
+  "boardApproval": "",
+  "castApproval": ""
+}
