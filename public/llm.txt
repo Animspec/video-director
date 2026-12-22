@@ -1,6 +1,6 @@
 # AnimSpec Director Guide
 
-> Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. Each format page plays an MP4 on demand. The storyboard editor plays stills in sequence. Camera moves and sound cues describe the intended render.
+> Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. Each format page plays an MP4 on demand beneath the shot list. The Watch example link jumps to the player. For direct links use #watch- followed by the format ID, for example [Watch the documentary](https://animspec.github.io/video-director/#watch-documentary). The storyboard editor plays stills in sequence. Camera moves and sound cues describe the intended render.
 
 ## Start here
 

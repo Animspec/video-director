@@ -29,6 +29,6 @@ A pulse of gold returns each time the title appears.
 
 ## Review
 
-Compare the equal-length lyric cards with a version that holds the hook through a full musical phrase. The quick draft below uses a simple timing template.
+Compare the equal-length lyric cards with a version that holds the hook through a full musical phrase. The quick draft uses a simple timing template.
 
 This worksheet is an example. Record the actual creator’s choices and approvals separately.

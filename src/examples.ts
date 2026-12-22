@@ -78,7 +78,7 @@ export const examples: Example[] = [
       [3, "Close the loop", "Return to the title and fade the instrumental."],
     ],
     tryIt:
-      "Compare the equal-length lyric cards with a version that holds the hook through a full musical phrase. The quick draft below uses a simple timing template.",
+      "Compare the equal-length lyric cards with a version that holds the hook through a full musical phrase. The quick draft uses a simple timing template.",
     quick: true,
   },
   {

@@ -2,7 +2,7 @@
 
 [Explore video formats](https://animspec.github.io/video-director/#formats) · [How Director works](https://animspec.github.io/video-director/#workflow) · [Storyboard editor](https://animspec.github.io/video-director/?editor) · [AI guide](https://animspec.github.io/video-director/llms.txt)
 
-Learn the AnimSpec Director skill by working through a real planning decision. Each of the nine format pages includes a playable MP4, a prompt, three visual approaches, a timed shot list and a worksheet. Study the [whale documentary](https://animspec.github.io/video-director/#documentary) or [watch the lyric draft](https://animspec.github.io/video-director/#watch) first.
+Learn the AnimSpec Director skill by working through a real planning decision. Each of the nine format pages includes a playable MP4, a prompt, three visual approaches, a timed shot list and a worksheet. Scroll past the shot list to play the video, or select **Watch example** on the cover. Link directly to any player with `#watch-<format>`, such as [the documentary player](https://animspec.github.io/video-director/#watch-documentary). Study the [whale documentary](https://animspec.github.io/video-director/#documentary) or [watch the lyric draft](https://animspec.github.io/video-director/#watch) first.
 
 The website, editor and downloads are public. For local skill commands, install the public [animspec-skills](https://github.com/Animspec/animspec-skills) repository. No account is needed to use the editor.
 

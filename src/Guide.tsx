@@ -115,7 +115,7 @@ function ExamplePlayer({ e }: { e: Example }) {
   const clip = previews[e.id];
   const path = mediaPath(e.id);
   return (
-    <figure id="watch" className="gd-player">
+    <figure className="gd-player">
       <video
         controls
         playsInline
@@ -482,7 +482,13 @@ function Lesson({ e }: { e: Example }) {
             </a>
           </div>
         </div>
-        <ExamplePlayer key={e.id} e={e} />
+        <a className="gd-watch-link" href={"#watch-" + e.id}>
+          <Poster n={n} />
+          <span>
+            <ArrowDown aria-hidden="true" />
+            Watch example · {clock(previews[e.id].seconds)}
+          </span>
+        </a>
       </div>
       <div className="gd-lesson-body">
         <div>
@@ -526,7 +532,7 @@ function Lesson({ e }: { e: Example }) {
           <h2>Plan the cut</h2>
           <p>
             This {duration(e)}-second storyboard is a starting point. Compare
-            its timing and visual ideas with the render above.
+            its timing and visual ideas with the video below.
           </p>
           <p>{e.motif}</p>
           <ol className="gd-beats">
@@ -546,6 +552,10 @@ function Lesson({ e }: { e: Example }) {
               );
             })}
           </ol>
+          <h2 id={"watch-" + e.id} tabIndex={-1} className="gd-watch-title">
+            Watch the example
+          </h2>
+          <ExamplePlayer key={e.id} e={e} />
           <h2>Review the result</h2>
           <p>{e.tryIt}</p>
           {e.quick && (
@@ -677,8 +687,10 @@ function Lesson({ e }: { e: Example }) {
 export default function Guide() {
   const [hash, setHash] = useState(location.hash.slice(1));
   const [menu, toggle] = useState(false);
+  // Keep the original Afterglow link working alongside format-specific links.
+  const anchor = hash === "watch" ? "watch-music-video" : hash;
   const lesson = examples.find(
-    (e) => e.id === hash || (hash === "watch" && e.id === "music-video"),
+    (e) => e.id === anchor || "watch-" + e.id === anchor,
   );
   useEffect(() => {
     const sync = () => {
@@ -692,11 +704,15 @@ export default function Guide() {
     document.title = lesson
       ? lesson.title + " · AnimSpec Director Guide"
       : "AnimSpec Director Guide · Video formats and examples";
-    const target = document.getElementById(hash);
+    const target = document.getElementById(anchor);
     if (target instanceof HTMLDetailsElement) target.open = true;
-    if ((lesson && hash !== "watch") || !target) window.scrollTo(0, 0);
-    else target.scrollIntoView();
-  }, [hash, lesson]);
+    if (!target) window.scrollTo(0, 0);
+    else {
+      if (target.classList.contains("gd-watch-title"))
+        target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    }
+  }, [anchor, lesson]);
   return (
     <div className="gd">
       <header>

@@ -753,8 +753,38 @@
 .gd-demo p {
   font-size: 15px;
 }
-#watch {
-  scroll-margin: 24px;
+.gd .gd-watch-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.gd-watch-link span {
+  position: absolute;
+  left: 5%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: #101014ed;
+  color: white;
+  font-size: 14px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.gd-watch-link:is(:hover, :focus-visible) span {
+  background: var(--accent);
+  color: #101014;
+}
+.gd-watch-title {
+  scroll-margin-top: 24px;
+  margin-bottom: 18px;
+}
+.gd-watch-title:focus-visible,
+.gd-watch-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 @media (max-width: 480px) {
   .gd-filters {
@@ -801,7 +831,6 @@
 .gd-player {
   margin: 0;
   min-width: 0;
-  scroll-margin-top: 30px;
 }
 .gd-player figcaption {
   font-size: 15px;
