@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "title": "Beyond the Clouds",
+  "brief": [
+    "A journey into the unknown, guided by a small light.",
+    "Quiet curiosity that opens into wonder.",
+    "Hand-painted travel posters and the glow of old brass instruments.",
+    "Dialogue, frantic cutting or a threatening atmosphere."
+  ],
+  "concept": "A traveler follows a compass to a mountaintop observatory and wakes the northern lights.",
+  "statement": "Let each circle of light lead the eye toward the next discovery.",
+  "motif": "A glowing circle",
+  "colour": "#ffab57",
+  "directions": [
+    {
+      "name": "Cinematic journey",
+      "groups": [
+        "places",
+        "camera",
+        "atmosphere"
+      ],
+      "skill": "music-video",
+      "idea": "Follow the light across sweeping landscapes. Cut to small details when the mood changes."
+    },
+    {
+      "name": "Pixel quest",
+      "groups": [
+        "performers",
+        "places"
+      ],
+      "skill": "pixel-sprite",
+      "idea": "Stage the journey as side-scrolling pixel scenes with a tiny traveler and a changing sky."
+    },
+    {
+      "name": "Ink and echoes",
+      "groups": [
+        "comic language",
+        "words"
+      ],
+      "skill": "comic",
+      "idea": "Use inked panels and hand lettering. Let each sound open a new panel."
+    }
+  ],
+  "selected": 0,
+  "cast": [
+    {
+      "name": "Mira",
+      "who": "A curious traveler searching for the source of a signal.",
+      "silhouette": "Windswept cloak and a small pack",
+      "colour": "Vermilion",
+      "style": "Painted fantasy illustration",
+      "voice": "None",
+      "never": "Modern gadgets",
+      "prop": "Brass compass"
+    }
+  ],
+  "shots": [
+    {
+      "name": "The overlook",
+      "duration": 5,
+      "visual": "A lone traveler stands at the edge of a cliff, looking across a sea of golden clouds toward a distant tower.",
+      "sound": "Wind rises, soft piano enters",
+      "frame": "Wide shot",
+      "move": "Slow push in",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [
+        0
+      ],
+      "art": "0"
+    },
+    {
+      "name": "The compass",
+      "duration": 4,
+      "visual": "A brass compass springs open. Its glowing needle points toward the tower.",
+      "sound": "Metal click, a high chime",
+      "frame": "Close-up",
+      "move": "Static",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [
+        0
+      ],
+      "art": "1"
+    },
+    {
+      "name": "The crossing",
+      "duration": 6,
+      "visual": "The traveler crosses a narrow suspension bridge. Mist rolls between the peaks.",
+      "sound": "Rope creaks, strings build",
+      "frame": "Extreme wide",
+      "move": "Tracking",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [
+        0
+      ],
+      "art": "2"
+    },
+    {
+      "name": "At the gate",
+      "duration": 4,
+      "visual": "A warm glow spills across the steps. The tower door bears the same symbol as the compass.",
+      "sound": "Two low knocks, then silence",
+      "frame": "Low angle",
+      "move": "Tilt up",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [],
+      "art": "3"
+    },
+    {
+      "name": "The awakening",
+      "duration": 5,
+      "visual": "Brass rings turn around a floating point of light. The compass needle finally stops spinning.",
+      "sound": "Clockwork ticks, orchestral swell",
+      "frame": "Medium shot",
+      "move": "Orbit",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [],
+      "art": "4"
+    },
+    {
+      "name": "Northern lights",
+      "duration": 6,
+      "visual": "The tower shines across the cloud sea. A turquoise aurora unfolds above the dome.",
+      "sound": "A sustained chord fades into wind",
+      "frame": "Extreme wide",
+      "move": "Pull back",
+      "skill": "music-video",
+      "method": "shot",
+      "cast": [],
+      "art": "5"
+    }
+  ],
+  "pick": "",
+  "boardApproval": "",
+  "castApproval": ""
+}

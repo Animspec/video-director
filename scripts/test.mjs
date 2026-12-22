@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { unzipSync, strFromU8 } from "fflate";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import {
+  demo,
+  blank,
+  readProject,
+  review,
+  ready,
+  documents,
+  bundle,
+  atTime,
+  total,
+} from "../src/model.ts";
+
+test("example and blank project reopen without granting approval", async () => {
+  for (const p of [blank(), demo()]) {
+    assert.deepEqual(p, readProject(JSON.stringify(p)));
+    assert.equal(ready(p), false);
+    await assert.rejects(bundle(p, true));
+    const files = unzipSync(await bundle(p, false));
+    assert(!files["production.json"]);
+    assert.deepEqual(readProject(strFromU8(files["project.json"])), p);
+  }
+});
+test("reject remote reference images and invalid casts", () => {
+  for (const patch of [
+    { art: "https://example.invalid/image.png" },
+    { cast: [-1] },
+    { duration: -1 },
+    { skill: "fake" },
+  ]) {
+    const p = demo();
+    Object.assign(p.shots[0], patch);
+    assert.throws(() => readProject(JSON.stringify(p)));
+  }
+});
+test("cuts have contiguous boundaries and deterministic times", () => {
+  const p = demo();
+  assert.equal(total(p), 30);
+  assert.equal(atTime(p, 4.99), 0);
+  assert.equal(atTime(p, 5), 1);
+  assert.equal(atTime(p, 30), 5);
+  p.shots[0].duration = 4.1;
+  p.shots[1].duration = 1.2;
+  assert.equal(documents(p).sections[2].from, 5.3);
+  assert.equal(atTime(p, 5.3), 2);
+});
+test("a reviewed plan passes the director format and preserves the treatment hash", async () => {
+  for (const cast of [true, false]) {
+    const p = demo();
+    if (!cast) {
+      p.cast = [];
+      p.shots.forEach((s) => (s.cast = []));
+    }
+    p.shots[0].visual += " | at dawn\nnext line";
+    Object.assign(p, {
+      pick: "Test fixture approves A",
+      boardApproval: "Test fixture approves this cut",
+      castApproval: "Test fixture approves the cast",
+    });
+    assert(ready(p), JSON.stringify(review(p)));
+    const files = unzipSync(await bundle(p, true));
+    const prod = JSON.parse(strFromU8(files["production.json"]));
+    const digest = await crypto.subtle.digest("SHA-256", files["treatment.md"]);
+    assert.equal(Buffer.from(digest).toString("hex"), prod.treatmentSha256);
+    assert.equal(prod.sections.length, 6);
+    assert.equal(!!prod.bible, cast);
+    if (process.env.SKILLS) {
+      const dir = mkdtempSync(join(tmpdir(), "director-check-"));
+      const skills = resolve(process.env.SKILLS);
+      for (const [k, data] of Object.entries(files))
+        writeFileSync(join(dir, k), data);
+      const cli = (...args) =>
+        execFileSync(
+          process.execPath,
+          [join(skills, "animspec-director/scripts/director.mjs"), ...args],
+          { cwd: dir, encoding: "utf8" },
+        );
+      cli("treatment", "check", "treatment.md", "--skills", skills);
+      assert(JSON.parse(cli("check", "production.json")).ok);
+      cli(
+        "handoff",
+        "treatment.md",
+        "official.json",
+        "--storyboard",
+        "storyboard.md",
+        ...(cast ? ["--bible", "bible.md"] : []),
+      );
+      const { readFileSync } = await import("node:fs");
+      assert.deepEqual(
+        prod,
+        JSON.parse(readFileSync(join(dir, "official.json"), "utf8")),
+      );
+    }
+  }
+});
