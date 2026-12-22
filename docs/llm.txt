@@ -1,13 +1,24 @@
-# AnimSpec Video Director
+# AnimSpec Director Guide
 
-> Plan original short films in a browser. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. The browser preview plays stills in sequence. Camera moves and sound cues describe the intended render.
+> Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. The browser preview plays stills in sequence. Camera moves and sound cues describe the intended render.
 
 ## Start here
 
-- [Video Director](https://animspec.github.io/video-director/) opens Beyond the Clouds, a six-shot, 30-second example, or the last local session. Use the project menu to create a film or open a saved JSON file.
+- [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Running skills requires an installed copy or repository access.
+- [Storyboard editor](https://animspec.github.io/video-director/?editor) opens Beyond the Clouds, a six-shot, 30-second example, or the last local session. Use the project menu to create a film or open a saved JSON file.
 - [Example project](https://animspec.github.io/video-director/beyond-the-clouds.json) and [blank template](https://animspec.github.io/video-director/blank.json) use editor format version 1.
 - [Draft ZIP](https://animspec.github.io/video-director/beyond-the-clouds.zip) includes the sample treatment, storyboard, character bible and project. Approvals are empty.
 - [Character field guide](https://animspec.github.io/character-guide/) demonstrates five original performances. Check permissions independently. Juno is preview only.
+
+## Format examples
+
+- [Documentaries](https://animspec.github.io/video-director/#documentary) · [Director walkthrough](https://animspec.github.io/video-director/examples/documentary-director.zip) · source-based narration with a comic insert.
+- [Music videos](https://animspec.github.io/video-director/#music-video) · [Director walkthrough](https://animspec.github.io/video-director/examples/music-video-director.zip) · [Rendered lyric draft](https://animspec.github.io/video-director/examples/afterglow.mp4).
+- [Podcasts](https://animspec.github.io/video-director/#podcast) and [presentations](https://animspec.github.io/video-director/#slides).
+- [Game trailers](https://animspec.github.io/video-director/#game-trailer), [motion comics](https://animspec.github.io/video-director/#comic) and [animated lessons](https://animspec.github.io/video-director/#lesson).
+- [Data stories](https://animspec.github.io/video-director/#data-story) and [math and science](https://animspec.github.io/video-director/#math).
+
+Quick plans for documentary, music-video, podcast and slides are inputs for quick.mjs. The two walkthrough ZIPs contain draft director documents. Editor JSON uses a separate format. Only the music-video quick plan has a rendered sample.
 
 ## Direct a project
 

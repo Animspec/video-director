@@ -99,3 +99,56 @@ test("a reviewed plan passes the director format and preserves the treatment has
     }
   }
 });
+
+import { readFileSync } from "node:fs";
+import { examples, prompt } from "../src/examples.ts";
+import { parseTreatment, parseBoard } from "../src/parsers.js";
+test("guide worksheets, quick plans and multi-skill walkthroughs", () => {
+  const skills = process.env.SKILLS && resolve(process.env.SKILLS);
+  for (const e of examples) {
+    const base = "public/examples/" + e.id;
+    assert(readFileSync(base + ".md", "utf8").includes(prompt(e)));
+    if (e.quick) {
+      const plan = JSON.parse(readFileSync(base + ".json", "utf8"));
+      assert.equal(plan.skill, e.id);
+      if (skills)
+        execFileSync(process.execPath, [
+          join(skills, "animspec-" + e.id + "/scripts/quick.mjs"),
+          "plan",
+          "check",
+          base + ".json",
+        ]);
+    }
+    if (!["documentary", "music-video"].includes(e.id)) continue;
+    const zip = unzipSync(readFileSync(base + "-director.zip"));
+    const doc = strFromU8(zip["treatment.md"]),
+      board = strFromU8(zip["storyboard.md"]);
+    assert.equal(parseTreatment(doc).answers, "");
+    assert.equal(parseTreatment(doc).pick, "");
+    assert.equal(parseBoard(board).said, "");
+    const dir = mkdtempSync(join(tmpdir(), "sample-"));
+    const fill = (text) =>
+      text.replaceAll("> \n", "> Synthetic fixture for CLI testing\n");
+    writeFileSync(join(dir, "treatment.md"), fill(doc));
+    writeFileSync(join(dir, "storyboard.md"), fill(board));
+    assert.deepEqual(parseTreatment(fill(doc)).problems, []);
+    assert.deepEqual(parseBoard(fill(board)).problems, []);
+    if (skills) {
+      const cli = (...args) =>
+        execFileSync(
+          process.execPath,
+          [join(skills, "animspec-director/scripts/director.mjs"), ...args],
+          { cwd: dir, encoding: "utf8" },
+        );
+      cli("treatment", "check", "treatment.md", "--skills", skills);
+      cli(
+        "handoff",
+        "treatment.md",
+        "production.json",
+        "--storyboard",
+        "storyboard.md",
+      );
+      assert(JSON.parse(cli("check", "production.json")).ok);
+    }
+  }
+});

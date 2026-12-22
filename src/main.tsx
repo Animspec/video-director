@@ -59,6 +59,7 @@ import {
   Save,
 } from "lucide-react";
 import "./style.css";
+import Guide from "./Guide.tsx";
 import { BOARD_METHODS } from "./parsers.js";
 import {
   blank,
@@ -701,10 +702,10 @@ function Editor({ initial }: { initial: Project }) {
       />
       <header>
         <div className="top wrap">
-          <div className="brand">
+          <a className="brand" href="./" title="Return to the Director Guide">
             <img src="./director.svg" alt="AnimSpec" />
             Video Director
-          </div>
+          </a>
           <div className="popup project">
             <button
               onClick={() => setMenu(menu === "project" ? "" : "project")}
@@ -1427,7 +1428,7 @@ function Editor({ initial }: { initial: Project }) {
                 <small>
                   Validate production.json with the{" "}
                   <a href={director} target="_blank" rel="noreferrer">
-                    director CLI
+                    director CLI (access required)
                   </a>{" "}
                   before rendering each section.
                 </small>
@@ -1478,7 +1479,7 @@ function Editor({ initial }: { initial: Project }) {
                 Exports contain planning files and any imported images. Render
                 the final film with the{" "}
                 <a target="_blank" rel="noreferrer" href={director}>
-                  AnimSpec skills
+                  AnimSpec skills (access required)
                 </a>
                 .
               </p>
@@ -1632,7 +1633,8 @@ function Editor({ initial }: { initial: Project }) {
               </p>
               {[
                 [guide, "Character field guide"],
-                [director, "Director skill"],
+                ["./#workflow", "Director Guide"],
+                [director, "Director skill (access required)"],
                 ["./beyond-the-clouds.zip", "Download example draft"],
                 ["./blank.json", "Blank project template"],
                 [repo, "GitHub and setup instructions"],
@@ -1656,10 +1658,12 @@ function Editor({ initial }: { initial: Project }) {
   );
 }
 const root = createRoot(document.getElementById("root")!);
-storage()
-  .then((p) =>
-    root.render(
-      <Editor initial={p ? readProject(JSON.stringify(p)) : demo()} />,
-    ),
-  )
-  .catch(() => root.render(<Editor initial={demo()} />));
+if (!new URLSearchParams(location.search).has("editor")) root.render(<Guide />);
+else
+  storage()
+    .then((p) =>
+      root.render(
+        <Editor initial={p ? readProject(JSON.stringify(p)) : demo()} />,
+      ),
+    )
+    .catch(() => root.render(<Editor initial={demo()} />));

@@ -1,0 +1,27 @@
+{
+  "format": "animspec-quick-plan/1",
+  "skill": "music-video",
+  "title": "Afterglow",
+  "brief": "A twelve-second lyric test with an original chip-synth instrumental.",
+  "concept": "Track the last light of a night ride through four lyric cards.",
+  "statement": "Repeat the first word at the end to close the loop.",
+  "motif": "A pulse of light",
+  "colour": "#f2b134",
+  "seconds": 12,
+  "aspect": "16:9",
+  "music": "chip",
+  "mascot": false,
+  "speakers": [],
+  "sources": [],
+  "directions": [
+    {"label":"A. Type","idea":"Reveal one line on each musical phrase.","groups":["words","the song made visible"]},
+    {"label":"B. Night bus","idea":"Follow a passenger through streetlights.","groups":["performers","places"]},
+    {"label":"C. Light trails","idea":"Turn bass hits into arcs of gold.","groups":["abstract space","atmosphere"]}
+  ],
+  "beats": [
+    {"id":"title","kind":"title","screen":"Afterglow"},
+    {"id":"ride","kind":"point","screen":"City lights flicker"},
+    {"id":"hook","kind":"point","screen":"We ride the echo"},
+    {"id":"return","kind":"end","screen":"Afterglow"}
+  ]
+}

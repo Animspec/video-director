@@ -1,0 +1,78 @@
+{
+  "format": "animspec-quick-plan/1",
+  "skill": "slides",
+  "title": "A garden above us",
+  "brief": "Plan a 24-second narrated presentation proposing a rooftop garden for a community center. Use one idea per slide and end with a request for a feasibility study. Avoid unverified claims about costs or safety.",
+  "aspect": "16:9",
+  "seconds": 24,
+  "music": "none",
+  "mascot": false,
+  "concept": "Turn an outline and speaker notes into a paced video deck.",
+  "statement": "Read the speaker notes without the slides. Remove text that simply repeats the narration.",
+  "motif": "A green roof line grows across each successive slide.",
+  "colour": "#84ce86",
+  "speakers": [
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "voice": "af_heart"
+    }
+  ],
+  "sources": [],
+  "directions": [
+    {
+      "label": "A.",
+      "idea": "Reveal a sketch of the proposal one layer at a time.",
+      "groups": [
+        "places",
+        "camera"
+      ]
+    },
+    {
+      "label": "B.",
+      "idea": "Compare today’s roof with a clearly labeled concept.",
+      "groups": [
+        "words",
+        "atmosphere"
+      ]
+    },
+    {
+      "label": "C.",
+      "idea": "Follow a volunteer up the stairs to show how the space might be used.",
+      "groups": [
+        "performers",
+        "comic language"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-1",
+      "kind": "title",
+      "screen": "A garden above us",
+      "say": "Could our community center grow a garden on the roof?",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-2",
+      "kind": "point",
+      "screen": "A concept sketch",
+      "say": "Imagine raised beds, paths and a quiet place to sit.",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-3",
+      "kind": "point",
+      "screen": "Questions first",
+      "say": "We need to check access and structural safety before we design it.",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-4",
+      "kind": "end",
+      "screen": "Request a study",
+      "say": "Will you support a feasibility study?",
+      "speaker": "narrator"
+    }
+  ]
+}

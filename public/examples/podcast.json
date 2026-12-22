@@ -1,0 +1,76 @@
+{
+  "format": "animspec-quick-plan/1",
+  "skill": "podcast",
+  "title": "The sound of a place",
+  "brief": "Plan a 20-second host and guest exchange about recording a city before dawn. Ask for my transcript or help me write an original one. Make a speaker-labeled landscape cut, then suggest a vertical excerpt.",
+  "aspect": "16:9",
+  "seconds": 20,
+  "music": "none",
+  "mascot": false,
+  "concept": "Stage a conversation with speaker cues and readable captions.",
+  "statement": "Crop the strongest exchange to 9:16. Keep the speaker name and captions inside the phone frame.",
+  "motif": "A thin green sound trace brightens beside the person speaking.",
+  "colour": "#67c890",
+  "speakers": [
+    {
+      "name": "Ari",
+      "id": "ari",
+      "voice": "af_heart"
+    },
+    {
+      "name": "Bo",
+      "id": "bo",
+      "voice": "am_michael"
+    }
+  ],
+  "sources": [],
+  "directions": [
+    {
+      "label": "A.",
+      "idea": "Keep both speakers on screen and light the active one.",
+      "groups": [
+        "places",
+        "camera"
+      ]
+    },
+    {
+      "label": "B.",
+      "idea": "Cut from portraits to a quiet street after each question.",
+      "groups": [
+        "words",
+        "atmosphere"
+      ]
+    },
+    {
+      "label": "C.",
+      "idea": "Fill the screen with the most evocative words and a pulsing waveform.",
+      "groups": [
+        "performers",
+        "comic language"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-1",
+      "kind": "title",
+      "screen": "The sound of a place",
+      "say": "What sound tells you the city is waking up?",
+      "speaker": "ari"
+    },
+    {
+      "id": "beat-2",
+      "kind": "point",
+      "screen": "The first delivery",
+      "say": "It’s the first delivery cart, rattling over the loose bricks below my window.",
+      "speaker": "bo"
+    },
+    {
+      "id": "beat-3",
+      "kind": "end",
+      "screen": "What do you hear?",
+      "say": "Tomorrow, before you check your phone, listen outside. What do you hear?",
+      "speaker": "ari"
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Clapperboard,
+  BookOpen,
+  MonitorPlay,
+  Terminal,
+  Clock3,
+  ChevronDown,
+  Menu,
+  X,
+  Film,
+  Music2,
+  Mic,
+  Gamepad2,
+  PanelsTopLeft,
+  GraduationCap,
+  ChartColumn,
+  Presentation,
+  Orbit,
+  Play,
+} from "lucide-react";
+import { examples, duration, prompt, type Example } from "./examples.ts";
+import { guide, repo, director, questions, clock } from "./model.ts";
+import "./guide.css";
+const marks = [
+  Film,
+  Music2,
+  Mic,
+  Gamepad2,
+  PanelsTopLeft,
+  GraduationCap,
+  ChartColumn,
+  Presentation,
+  Orbit,
+];
+const skillsRepo = "https://github.com/Animspec/animspec-skills";
+const editor = "./?editor";
+const filters = [
+  "All formats",
+  "Film & music",
+  "Talk & teach",
+  "Data & design",
+];
+const commonPrompt =
+  "Use animspec-director to plan my video. Ask me what the story means, how it should feel, which references inspire me and what to avoid. Wait for my answers. Check the skills available to you and propose three distinct visual directions. Show me a still for each. Once I choose, draft a timed storyboard and tell me which skill will build each section. Ask before recording any approval or making a final render.";
+function CopyButton({
+  value,
+  title = "Copy prompt",
+}: {
+  value: string;
+  title?: string;
+}) {
+  const [state, set] = useState("");
+  return (
+    <>
+      <button
+        className="gd-button outline"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            set("Copied");
+            setTimeout(() => set(""), 2000);
+          } catch {
+            set("manual");
+          }
+        }}
+      >
+        {state === "Copied" ? <Check /> : <Copy />}
+        {state === "Copied" ? state : title}
+      </button>
+      {state === "manual" && (
+        <textarea
+          aria-label="Select text to copy"
+          readOnly
+          value={value}
+          onFocus={(e) => e.target.select()}
+          autoFocus
+        />
+      )}
+    </>
+  );
+}
+function Code({ text }: { text: string }) {
+  return (
+    <div className="gd-code">
+      <pre>{text}</pre>
+      <CopyButton title="Copy" value={text} />
+    </div>
+  );
+}
+function Poster({ n }: { n: number }) {
+  return (
+    <div
+      aria-hidden
+      className="gd-art"
+      style={{
+        backgroundPosition:
+          [0.3, 50, 99.7][n % 3] +
+          "% " +
+          [0.3, 50, 99.7][Math.floor(n / 3)] +
+          "%",
+      }}
+    />
+  );
+}
+function Formats() {
+  const [filter, choose] = useState(filters[0]);
+  return (
+    <section id="formats" className="gd-section gd-width">
+      <div className="gd-section-header">
+        <h2>Choose a video format</h2>
+        <div className="gd-filters" role="group" aria-label="Filter formats">
+          {filters.map((f) => (
+            <button
+              key={f}
+              aria-pressed={f === filter}
+              onClick={() => choose(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="gd-grid">
+        {examples.map((e, n) => {
+          if (filter !== filters[0] && filter !== e.category) return null;
+          const Mark = marks[n];
+          return (
+            <a className="gd-card" key={e.id} href={"#" + e.id}>
+              <Poster n={n} />
+              <div className="gd-cardcopy">
+                <h3>
+                  <Mark />
+                  {e.title}
+                  <ArrowUpRight />
+                </h3>
+                <p>{e.summary}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      <div className="gd-more">
+        <h3>Build a scene with other skills</h3>
+        <p>
+          Use <strong>animspec-character</strong> for a recurring cast,{" "}
+          <strong>animspec-pixel-sprite</strong> for pixel scenes,{" "}
+          <strong>animspec-trace</strong> to animate a drawing and{" "}
+          <strong>animspec-audio</strong> for voices, music and effects. A
+          director can combine them in one film.
+        </p>
+        <a href={guide}>
+          Explore the Character Field Guide <ArrowUpRight />
+        </a>
+      </div>
+    </section>
+  );
+}
+function Workflow() {
+  return (
+    <section id="workflow" className="gd-band">
+      <div className="gd-width gd-flow">
+        <div>
+          <div className="gd-tag">
+            <Clapperboard />
+            Step by step
+          </div>
+          <h2>How to use the Director skill</h2>
+          <p>
+            Director coordinates the creative decisions. The individual skills
+            build the scenes. Start in an assistant that has{" "}
+            <code>animspec-director</code> installed, or use the questions below
+            with the public storyboard editor.
+          </p>
+          <details>
+            <summary>
+              Read the starter prompt
+              <ChevronDown />
+            </summary>
+            <p>{commonPrompt}</p>
+          </details>
+          <div className="gd-actions">
+            <CopyButton value={commonPrompt} title="Copy starter prompt" />
+            <a href="#tools">
+              Local setup <ArrowDown />
+            </a>
+          </div>
+        </div>
+        <ol>
+          {[
+            [
+              "Give the director a brief",
+              <>
+                <p>Answer four questions before picking a style.</p>
+                <ul>
+                  {questions.map((q) => (
+                    <li key={q}>{q}</li>
+                  ))}
+                </ul>
+              </>,
+            ],
+            [
+              "Compare three directions",
+              <p>
+                Ask for a capability map and three visual approaches using
+                different tools. For a concert, compare a hand-drawn performer,
+                a pixel stage and a sound-driven light show. Look at stills
+                before choosing.
+              </p>,
+            ],
+            [
+              "Write the treatment",
+              <p>
+                Choose an approach in your own words. Name a recurring image and
+                color. Divide the runtime into sections and give each one a job
+                and a skill. Save these choices in <code>treatment.md</code>.
+              </p>,
+            ],
+            [
+              "Time the storyboard",
+              <p>
+                Plan the action, sound and length of every shot. Record
+                recurring characters in <code>bible.md</code>. Play the cut and
+                revise until every section fits.{" "}
+                <a href={editor}>
+                  Try the storyboard editor <ArrowUpRight />
+                </a>
+              </p>,
+            ],
+            [
+              "Review and hand off",
+              <p>
+                Record real approvals, validate the files and create{" "}
+                <code>production.json</code>. Build the sections with their
+                assigned skills, join them in order and check the final video
+                for flash safety, source credits and audio rights.
+              </p>,
+            ],
+          ].map(([name, content], i) => (
+            <li key={i}>
+              <span>0{i + 1}</span>
+              <div>
+                <h3>{name}</h3>
+                {content}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+function Resources() {
+  return (
+    <section id="tools" className="gd-section gd-width gd-tools">
+      <div className="gd-tag">
+        <Terminal />
+        Resources
+      </div>
+      <h2>Try it with the tools you have</h2>
+      <p>
+        The guide, examples and storyboard editor are public. Local commands
+        require the{" "}
+        <a href={skillsRepo}>
+          skills repository <ArrowUpRight />
+        </a>{" "}
+        or an installed copy. A private repository may show a 404 if your
+        account lacks access.
+      </p>
+      <details>
+        <summary>
+          Use the public storyboard editor
+          <ChevronDown />
+        </summary>
+        <p>
+          Open <em>Beyond the Clouds</em>, a six-shot example. Shorten the
+          compass shot from four seconds to two and play the cut again. For your
+          own film, choose New project from the project menu. The editor saves
+          one session in this browser. Export a copy before switching projects.
+        </p>
+        <p>
+          The editor plays timed stills. Its camera and audio fields are
+          instructions for rendering. For formats with their own workflow, such
+          as podcasts or slide decks, take the worksheet to that skill directly.
+        </p>
+        <div className="gd-actions">
+          <a className="gd-button" href={editor}>
+            Open editor <ArrowUpRight />
+          </a>
+          <a href="./beyond-the-clouds.zip" download>
+            Example project <Download />
+          </a>
+        </div>
+      </details>
+      <details id="setup">
+        <summary>
+          Set up the director skill locally
+          <ChevronDown />
+        </summary>
+        <p>
+          Use Node.js 22 or newer, npm, FFmpeg and ffprobe on macOS or Linux.
+          Run these commands from the folder where you want to clone the skills
+          repository. If it is already installed, set SKILLS to its skills
+          folder and skip the clone and install steps.
+        </p>
+        <Code
+          text={
+            'git clone https://github.com/Animspec/animspec-skills.git\n(cd animspec-skills && npm ci)\nSKILLS="$PWD/animspec-skills/skills"\nD="$SKILLS/animspec-director/scripts/director.mjs"\nmkdir -p "$HOME/videos/my-film"\ncd "$HOME/videos/my-film"\nnode "$D" map --skills "$SKILLS"'
+          }
+        />
+        <p>
+          In a fresh folder, start a treatment for a 30-second film. Fill in the
+          brief, directions, choice and section table before checking it. Keep
+          this terminal open so the variables stay set.
+        </p>
+        <Code
+          text={
+            'node "$D" treatment new treatment.md --title "My film" --runtime 30\n# Edit treatment.md before continuing\nnode "$D" treatment check treatment.md --skills "$SKILLS"\nnode "$D" board treatment.md storyboard.md'
+          }
+        />
+        <p>
+          Edit the storyboard, confirm timings and ask for the creator’s review.{" "}
+          <a href={director}>
+            Read the skill instructions <ArrowUpRight />
+          </a>{" "}
+          if you have access.
+        </p>
+      </details>
+      <details>
+        <summary>
+          Check a production handoff
+          <ChevronDown />
+        </summary>
+        <p>
+          Run the setup above first. From the extracted production ZIP, use the
+          check command below. The draft ZIP deliberately leaves approvals open.
+        </p>
+        <Code text={'node "$D" check production.json'} />
+        <p>
+          If you wrote the treatment and storyboard yourself, use the following
+          after approval. Include <code>--bible bible.md</code> on the handoff
+          command for named characters.
+        </p>
+        <Code
+          text={
+            'node "$D" handoff treatment.md production.json --storyboard storyboard.md\nnode "$D" check production.json'
+          }
+        />
+        <p>
+          Build each section separately. For example, after creating a
+          music-video project for a section called “chorus”, run{" "}
+          <code>node "$D" link chorus/project.json production.json chorus</code>
+          . The editor’s root project.json is the saved editing session. Recheck
+          and repeat the handoff if you revise the treatment.
+        </p>
+      </details>
+      <details>
+        <summary>
+          What does quick draft mean?
+          <ChevronDown />
+        </summary>
+        <p>
+          Music videos, documentaries, podcasts and presentations have a quick
+          draft command. It can produce a labeled preview from a plan. The
+          spoken formats need Kokoro installed. A quick plan is an input to the
+          skill, separate from an editor project. Review the result and complete
+          the normal treatment and storyboard approvals before a final render.
+        </p>
+      </details>
+    </section>
+  );
+}
+function Lesson({ e }: { e: Example }) {
+  const n = examples.indexOf(e),
+    next = examples[(n + 1) % examples.length];
+  const example = "./examples/" + e.id;
+  const sampleCode =
+    'Q="$SKILLS/animspec-' +
+    e.id +
+    '/scripts/quick.mjs"\nnode "$Q" plan check ' +
+    e.id +
+    '.json\nnode "$Q" ' +
+    e.id +
+    ' "' +
+    e.example +
+    '" ' +
+    e.id +
+    "-draft --quick --plan " +
+    e.id +
+    ".json";
+  let elapsed = 0;
+  return (
+    <article className="gd-width gd-lesson">
+      <a href="#formats" className="gd-back">
+        <ArrowLeft />
+        All formats
+      </a>
+      <div className="gd-intro">
+        <div>
+          <div className="gd-tag">
+            {e.title} <span>·</span> {duration(e)} seconds
+          </div>
+          <h1>{e.example}</h1>
+          <p>{e.summary}</p>
+          <div className="gd-actions">
+            <CopyButton value={prompt(e)} />
+            <a href={example + ".md"} download>
+              <Download />
+              Worksheet
+            </a>
+          </div>
+        </div>
+        <Poster n={n} />
+      </div>
+      <div className="gd-lesson-body">
+        <div>
+          <h2>Start the conversation</h2>
+          <p>
+            Paste this into an assistant with <code>animspec-director</code>.
+            Answer its questions before choosing a direction. Use{" "}
+            <code>animspec-{e.id}</code> for the format-specific work.
+          </p>
+          <div className="gd-quote">
+            <p>{prompt(e)}</p>
+            <CopyButton value={prompt(e)} />
+          </div>
+          <h2>Compare three approaches</h2>
+          {e.directions.map((d, k) => (
+            <p key={k} className="gd-option">
+              <b>{"ABC"[k]}</b>
+              {d}
+            </p>
+          ))}
+          {n < 2 && (
+            <div className="gd-demo">
+              <h3>How Director combines two skills</h3>
+              <p>
+                {n === 0
+                  ? "Let the documentary skill ask the question and explain the science. For the middle 14 seconds, give the comic skill three overhead panels that show the bubble curtain tightening. Return to the documentary for the final explanation."
+                  : "Try a variation on the lyric draft. Keep the title and hook in the music-video skill. From 3 to 6 seconds, switch to a pixel-sprite street scene and turn the gold pulse into a row of passing windows."}
+              </p>
+              <p>
+                Open the ZIP to compare the sections in{" "}
+                <code>treatment.md</code> with the shots in{" "}
+                <code>storyboard.md</code>. The README walks through the CLI
+                checks. You supply the creative decisions.
+              </p>
+              <a href={example + "-director.zip"} download>
+                <Download />
+                Director walkthrough ZIP
+              </a>
+            </div>
+          )}
+          <h2>Plan the cut</h2>
+          <p>{e.motif}</p>
+          <ol className="gd-beats">
+            {e.beats.map(([secs, title, line]) => {
+              const start = elapsed;
+              elapsed += secs;
+              return (
+                <li key={title}>
+                  <time>
+                    {clock(start)} – {clock(elapsed)}
+                  </time>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{line}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          {e.id === "music-video" && (
+            <>
+              <h2 id="watch">Watch the quick draft</h2>
+              <p>
+                Here’s the actual 12-second output from the music-video skill.
+                Listen for the instrumental under the type. The painted cover is
+                a style reference.
+              </p>
+              <video
+                controls
+                preload="metadata"
+                playsInline
+                aria-label="Afterglow, a lyric timing test with instrumental chip music"
+                src="./examples/afterglow.mp4"
+              />
+              <small>
+                Instrumental only. The four lines are listed above. The skill
+                screened 360 frames for flashes and reported no hits. This
+                screening is not a certification.
+              </small>
+            </>
+          )}
+          <h2>Review the result</h2>
+          <p>{e.tryIt}</p>
+          {e.quick && (
+            <>
+              <h2>Run a quick draft</h2>
+              <p>
+                Download the plan to your film folder and follow{" "}
+                <a href="#setup">local setup</a> first. Use a fresh output
+                folder.{" "}
+                {e.id !== "music-video" &&
+                  "Install the Kokoro speech provider and point KOKORO_PYTHON to its Python executable. Spoken timing may vary."}
+              </p>
+              <a
+                className="gd-button outline"
+                download
+                href={example + ".json"}
+              >
+                <Download />
+                Download {e.id}.json
+              </a>
+              <Code text={sampleCode} />
+              <p>
+                Review <code>draft.mp4</code> alongside the generated treatment
+                and storyboard drafts. Record real choices and approvals before
+                proceeding to a final.
+              </p>
+            </>
+          )}
+        </div>
+        <aside>
+          <h3>What to bring</h3>
+          <p>{e.gather}</p>
+          {e.id === "documentary" && (
+            <p>
+              <a
+                href="https://www.fisheries.noaa.gov/species/humpback-whale"
+                target="_blank"
+                rel="noreferrer"
+              >
+                NOAA Fisheries · Humpback whale <ArrowUpRight />
+              </a>
+            </p>
+          )}
+          <h3>Try it yourself</h3>
+          <a href={example + ".md"} download>
+            <Download />
+            Download worksheet
+          </a>
+          {e.quick && (
+            <a href={example + ".json"} download>
+              <Download />
+              Quick plan JSON
+            </a>
+          )}
+          {n < 2 && (
+            <a href={example + "-director.zip"} download>
+              <Download />
+              Director walkthrough ZIP
+            </a>
+          )}
+          {n === 1 && (
+            <a href="#watch">
+              <Play />
+              Watch the draft
+            </a>
+          )}
+          <a href={editor}>
+            <MonitorPlay />
+            Storyboard editor
+          </a>
+          <a href="#workflow">
+            <BookOpen />
+            Director workflow
+          </a>
+        </aside>
+      </div>
+      <div className="gd-section-header gd-next">
+        <a href="#formats">
+          <ArrowLeft />
+          All formats
+        </a>
+        <a href={"#" + next.id}>
+          {next.title}
+          <ArrowRight />
+        </a>
+      </div>
+    </article>
+  );
+}
+export default function Guide() {
+  const [hash, setHash] = useState(location.hash.slice(1));
+  const [menu, toggle] = useState(false);
+  const lesson = examples.find(
+    (e) => e.id === hash || (hash === "watch" && e.id === "music-video"),
+  );
+  useEffect(() => {
+    const sync = () => {
+      setHash(location.hash.slice(1));
+      toggle(false);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  useEffect(() => {
+    document.title = lesson
+      ? lesson.title + " · AnimSpec Director Guide"
+      : "AnimSpec Director Guide · Video formats and examples";
+    const target = document.getElementById(hash);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if ((lesson && hash !== "watch") || !target) window.scrollTo(0, 0);
+    else target.scrollIntoView();
+  }, [hash, lesson]);
+  return (
+    <div className="gd">
+      <header>
+        <div className="gd-width gd-nav">
+          <a className="gd-brand" href="#home">
+            <img src="./director.svg" alt="" />
+            AnimSpec<span>Director Guide</span>
+          </a>
+          <nav
+            className={menu ? "expanded" : ""}
+            aria-label="Guide"
+            onClick={() => toggle(false)}
+          >
+            <a href="#formats">Video formats</a>
+            <a href="#workflow">How it works</a>
+            <a href="#tools">Resources</a>
+          </nav>
+          <a className="gd-button studio" href={editor}>
+            Open editor
+            <ArrowUpRight />
+          </a>
+          <button
+            className="gd-toggle"
+            aria-expanded={menu}
+            aria-label="Navigation"
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+      {lesson ? (
+        <Lesson e={lesson} />
+      ) : (
+        <>
+          <section className="gd-hero">
+            <div className="gd-width">
+              <div className="gd-tag">
+                <Clapperboard />
+                AnimSpec Director skill
+              </div>
+              <h1>
+                Direct your first
+                <br />
+                AnimSpec <em>video.</em>
+              </h1>
+              <p>
+                From documentaries to music videos, learn how to turn a brief
+                into a storyboard with worked examples and prompts you can
+                reuse.
+              </p>
+              <div className="gd-actions">
+                <a className="gd-button" href="#formats">
+                  Explore formats <ArrowDown />
+                </a>
+                <a className="gd-button outline" href="#workflow">
+                  <BookOpen />
+                  Start the guide
+                </a>
+              </div>
+            </div>
+          </section>
+          <Formats />
+          <Workflow />
+          <Resources />
+        </>
+      )}
+      <footer>
+        <div className="gd-width">
+          <span>AnimSpec Director Guide</span>
+          <a href={guide}>Character Guide</a>
+          <a href="./llms.txt">AI guide</a>
+          <a href={repo}>
+            GitHub <ArrowUpRight />
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}

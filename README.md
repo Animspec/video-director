@@ -1,12 +1,20 @@
-# AnimSpec Video Director
+# AnimSpec Director Guide
 
-[Open Video Director](https://animspec.github.io/video-director/) · [Director skill](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-director) · [Character guide](https://animspec.github.io/character-guide/) · [AI guide](https://animspec.github.io/video-director/llms.txt)
+[Explore video formats](https://animspec.github.io/video-director/#formats) · [How Director works](https://animspec.github.io/video-director/#workflow) · [Storyboard editor](https://animspec.github.io/video-director/?editor) · [AI guide](https://animspec.github.io/video-director/llms.txt)
 
-Plan an original short film, play a timed storyboard, and hand the work to the AnimSpec production skills. The app runs in the browser. Camera instructions, framing and audio cues travel with the plan. Rendering and final checks happen in the production tools.
+Learn the AnimSpec Director skill by working through a real planning decision. Each of the nine format pages includes a prompt, three visual approaches, a timed shot list and a worksheet. Study the [whale documentary](https://animspec.github.io/video-director/#documentary) or [watch the lyric draft](https://animspec.github.io/video-director/#watch) first.
 
-## Try the example
+The website, editor and downloads are public. Running the skill commands requires access to [animspec-skills](https://github.com/Animspec/animspec-skills) or an installed copy. No account is needed to use the editor.
 
-Press **Space** to play *Beyond the Clouds*. Try cutting the compass shot from four seconds to two, then replay the crossing. Switch to **Timeline** to see where each cut falls. Use the arrow keys to step through the shots. Drag thumbnails to change their order, or use the shot menu.
+## Example files
+
+- [Documentary walkthrough](public/examples/documentary-director.zip) and [music-video walkthrough](public/examples/music-video-director.zip) include a proposed treatment and storyboard for a production spanning two skills. Fill in real answers and approvals before the handoff.
+- The [four quick plans](public/examples) for documentary, music-video, slides and podcast are inputs to quick.mjs. All four passed plan validation. Only the music example was rendered here. Its instrumental uses the skill’s built-in chip synth. Its flash screening reported zero hits in 360 frames. This is a screening result, not a certification.
+- The [Character Field Guide](https://animspec.github.io/character-guide/) covers character motion. Its Juno example is preview only.
+
+## Try the storyboard editor
+
+Open [the editor](https://animspec.github.io/video-director/?editor) and press **Space** to play *Beyond the Clouds*. Try cutting the compass shot from four seconds to two, then replay the crossing. Switch to **Timeline** to see where each cut falls. Use the arrow keys to step through the shots. Drag thumbnails to change their order, or use the shot menu.
 
 [Download the example draft](https://animspec.github.io/video-director/beyond-the-clouds.zip) · [Editable example](https://animspec.github.io/video-director/beyond-the-clouds.json) · [Blank project](https://animspec.github.io/video-director/blank.json)
 
@@ -23,7 +31,7 @@ The current project autosaves to IndexedDB in this browser. Switching projects r
 
 ## Validate the handoff
 
-The production ZIP contains treatment.md, storyboard.md, bible.md when cast members exist, production.json and the editable session. The command below assumes Node 22.18+ or 24, npm, ffmpeg and ffprobe. Run it from a clean workspace.
+The production ZIP contains treatment.md, storyboard.md, bible.md when cast members exist, production.json and the editable session. These commands require skills repository access. The example assumes Node 22.18+ or 24, npm, ffmpeg and ffprobe. Run it from a clean workspace.
 
 ```sh
 git clone https://github.com/Animspec/animspec-skills.git
@@ -40,7 +48,7 @@ The root project.json is the editor session. The production file names future se
 
 ## Development
 
-Use Node 24. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Vite writes the site to docs/ on main. GitHub Pages serves a copy of that directory at the root of the gh-pages branch. Rebuild and commit before publishing. To refresh public templates after changing the sample, run `npm run templates`. Keep llm.txt identical to llms.txt.
+Use Node 24. Run `npm ci`, `npm run dev`, `npm test` and `npm run build`. Vite writes the site to docs/ on main. GitHub Pages serves a copy of that directory at the root of the gh-pages branch. Rebuild and commit before publishing. To refresh public templates after changing the sample, run `npm run templates`. Run `node scripts/guide-samples.mjs` when changing the guide worksheets. Keep llm.txt identical to llms.txt.
 
 To publish a reviewed build, verify that the gh-pages branch still contains the last published build. Push the contents of docs/ in a new commit on that branch. Use a regular fast-forward push so a concurrent update stops publication.
 
@@ -54,4 +62,4 @@ For integration tests, clone animspec-skills beside this repository and install 
 
 ## Credits
 
-The original sample storyboard and visual comparisons were generated with ChatGPT for this guide. The browser readers in src/parsers.js adapt the AnimSpec skills kit at [457a6eb](https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3). They omit Node file I/O and the optional face-string feature. Refresh from a reviewed checkout with `node scripts/sync-parsers.mjs`. See [Apache 2.0](public/skills-license.txt) for the kit and [third-party notices](public/third-party.txt) for bundled dependencies.
+The guide header, format covers, original sample storyboard and visual comparisons were generated with ChatGPT for this guide. The browser readers in src/parsers.js adapt the AnimSpec skills kit at [457a6eb](https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3). They omit Node file I/O and the optional face-string feature. Refresh from a reviewed checkout with `node scripts/sync-parsers.mjs`. See [Apache 2.0](public/skills-license.txt) for the kit and [third-party notices](public/third-party.txt) for bundled dependencies.

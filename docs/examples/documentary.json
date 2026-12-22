@@ -1,0 +1,83 @@
+{
+  "format": "animspec-quick-plan/1",
+  "skill": "documentary",
+  "title": "A net made of air",
+  "brief": "Plan a 30-second nature documentary about how some humpback whales use bubbles to catch fish. Use the NOAA Fisheries humpback whale species guide. Pair each factual line with a source and flag anything we cannot verify.",
+  "aspect": "16:9",
+  "seconds": 30,
+  "music": "none",
+  "mascot": false,
+  "concept": "Build a narrated story around a question and evidence.",
+  "statement": "Watch without narration. Can you tell when the bubbles gather the fish and when the whale filters its catch?",
+  "motif": "Let a ring of bubbles connect the underwater view to the overhead diagram.",
+  "colour": "#38bdda",
+  "speakers": [
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "voice": "af_heart"
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Some humpback whales use coordinated bubble-net feeding and filter prey through baleen.",
+      "url": "https://www.fisheries.noaa.gov/species/humpback-whale"
+    }
+  ],
+  "directions": [
+    {
+      "label": "A.",
+      "idea": "Follow one fish through a narrowing cloud of bubbles.",
+      "groups": [
+        "places",
+        "camera"
+      ]
+    },
+    {
+      "label": "B.",
+      "idea": "Draw a circular net from above and let the narrator explain each change.",
+      "groups": [
+        "words",
+        "atmosphere"
+      ]
+    },
+    {
+      "label": "C.",
+      "idea": "Build a field journal from sketches, source notes and a short audio diary.",
+      "groups": [
+        "performers",
+        "comic language"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-1",
+      "kind": "title",
+      "screen": "A net made of air",
+      "say": "How do some humpback whales catch fish with bubbles?",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-2",
+      "kind": "point",
+      "screen": "A curtain of bubbles",
+      "say": "A group of whales can use a curtain of bubbles to gather fish together.",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-3",
+      "kind": "point",
+      "screen": "A lunge toward the surface",
+      "say": "The whales lunge up through the net. Water strains through baleen plates, leaving prey behind.",
+      "speaker": "narrator"
+    },
+    {
+      "id": "beat-4",
+      "kind": "end",
+      "screen": "Source · NOAA Fisheries",
+      "say": "Look for the circle the next time you watch bubble-net feeding.",
+      "speaker": "narrator"
+    }
+  ]
+}
