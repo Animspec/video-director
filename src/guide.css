@@ -459,9 +459,6 @@
 .gd-intro h1 {
   font-size: clamp(44px, 5vw, 76px);
 }
-.gd-intro .gd-art {
-  border-radius: 16px;
-}
 .gd-lesson-body {
   grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
   align-items: start;
@@ -777,4 +774,58 @@
     padding-inline: 9px;
     font-size: 12px;
   }
+}
+.gd-cover {
+  position: relative;
+}
+.gd-cover span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d0d14e6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.gd .gd-cover span svg {
+  height: 12px;
+  width: 12px;
+}
+.gd-player {
+  margin: 0;
+  min-width: 0;
+  scroll-margin-top: 30px;
+}
+.gd-player figcaption {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.gd-clip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 6px 0;
+  color: white;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gd-player small {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.gd-player video:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

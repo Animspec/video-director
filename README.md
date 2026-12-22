@@ -2,14 +2,16 @@
 
 [Explore video formats](https://animspec.github.io/video-director/#formats) · [How Director works](https://animspec.github.io/video-director/#workflow) · [Storyboard editor](https://animspec.github.io/video-director/?editor) · [AI guide](https://animspec.github.io/video-director/llms.txt)
 
-Learn the AnimSpec Director skill by working through a real planning decision. Each of the nine format pages includes a prompt, three visual approaches, a timed shot list and a worksheet. Study the [whale documentary](https://animspec.github.io/video-director/#documentary) or [watch the lyric draft](https://animspec.github.io/video-director/#watch) first.
+Learn the AnimSpec Director skill by working through a real planning decision. Each of the nine format pages includes a playable MP4, a prompt, three visual approaches, a timed shot list and a worksheet. Study the [whale documentary](https://animspec.github.io/video-director/#documentary) or [watch the lyric draft](https://animspec.github.io/video-director/#watch) first.
 
-The website, editor and downloads are public. Running the skill commands requires access to [animspec-skills](https://github.com/Animspec/animspec-skills) or an installed copy. No account is needed to use the editor.
+The website, editor and downloads are public. For local skill commands, install the public [animspec-skills](https://github.com/Animspec/animspec-skills) repository. No account is needed to use the editor.
 
 ## Example files
 
 - [Documentary walkthrough](public/examples/documentary-director.zip) and [music-video walkthrough](public/examples/music-video-director.zip) include a proposed treatment and storyboard for a production spanning two skills. Fill in real answers and approvals before the handoff.
-- The [four quick plans](public/examples) for documentary, music-video, slides and podcast are inputs to quick.mjs. All four passed plan validation. Only the music example was rendered here. Its instrumental uses the skill’s built-in chip synth. Its flash screening reported zero hits in 360 frames. This is a screening result, not a certification.
+- The [four quick plans](public/examples) for documentary, music-video, slides and podcast are inputs to quick.mjs. All four passed plan validation. Afterglow uses the original chip instrumental. The other three quick plans produce the underlying spoken drafts. The documentary adds an animated feeding diagram and a shorter end card. The slides add a rooftop concept sketch. For the slides plan, use Node 24 and the [in-memory newline fix](public/examples/slides-compat.mjs) as shown on the page for skills revision 457a6eb.
+- The game uses the trailer kit with an original pixel scene. The comic uses the motion comic renderer and six AI-generated panels. The lesson, data and math examples combine custom Canvas diagrams with an AnimSpec backdrop and the kit’s lesson validation, CSV reader and pendulum solver respectively. The [bicycle data](public/examples/bicycles.csv) are a synthetic teaching fixture. The simulation measures periods between successive same-direction equilibrium crossings at 240 Hz with linear interpolation.
+- The MP4s are examples for review. Their timing can differ from the proposed storyboards. The automated flash screen is a check, not a certification.
 - The [Character Field Guide](https://animspec.github.io/character-guide/) covers character motion. Its Juno example is preview only.
 
 ## Try the storyboard editor
@@ -31,7 +33,7 @@ The current project autosaves to IndexedDB in this browser. Switching projects r
 
 ## Validate the handoff
 
-The production ZIP contains treatment.md, storyboard.md, bible.md when cast members exist, production.json and the editable session. These commands require skills repository access. The example assumes Node 22.18+ or 24, npm, ffmpeg and ffprobe. Run it from a clean workspace.
+The production ZIP contains treatment.md, storyboard.md, bible.md when cast members exist, production.json and the editable session. Run these commands with the skills installed. The example assumes Node 22.18+ or 24, npm, ffmpeg and ffprobe. Run it from a clean workspace.
 
 ```sh
 git clone https://github.com/Animspec/animspec-skills.git
@@ -63,3 +65,16 @@ For integration tests, clone animspec-skills beside this repository and install 
 ## Credits
 
 The guide header, format covers, original sample storyboard and visual comparisons were generated with ChatGPT for this guide. The browser readers in src/parsers.js adapt the AnimSpec skills kit at [457a6eb](https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3). They omit Node file I/O and the optional face-string feature. Refresh from a reviewed checkout with `node scripts/sync-parsers.mjs`. See [Apache 2.0](public/skills-license.txt) for the kit and [third-party notices](public/third-party.txt) for bundled dependencies.
+
+## Soundtracks
+
+The eight new MP4s include edited, faded and mixed excerpts by Kevin MacLeod (incompetech.com) licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain these credits with the clips. Speech uses Kokoro-82M (af_heart and am_michael). Each page links its source and license, and the MP4 comment embeds its attribution.
+
+- [documentary](public/examples/documentary.mp4) · [Fluidscape](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100393) · [Captions](public/examples/documentary.vtt)
+- [slides](public/examples/slides.mp4) · [Inspired](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022) · [Captions](public/examples/slides.vtt)
+- [podcast](public/examples/podcast.mp4) · [Bossa Antigua](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700069) · [Captions](public/examples/podcast.vtt)
+- [game-trailer](public/examples/game-trailer.mp4) · [Digital Lemonade](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010) · [Captions](public/examples/game-trailer.vtt)
+- [lesson](public/examples/lesson.mp4) · [Carefree](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037) · [Captions](public/examples/lesson.vtt)
+- [comic](public/examples/comic.mp4) · [Night on the Docks - Piano](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100135) · [Captions](public/examples/comic.vtt)
+- [data-story](public/examples/data-story.mp4) · [Wallpaper](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100843) · [Captions](public/examples/data-story.vtt)
+- [math](public/examples/math.mp4) · [Dream Culture](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046) · [Captions](public/examples/math.vtt)

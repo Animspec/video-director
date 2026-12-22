@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { examples, duration, prompt, type Example } from "./examples.ts";
 import { guide, repo, director, questions, clock } from "./model.ts";
+import { previews, mediaPath } from "./previews.ts";
 import "./guide.css";
 const marks = [
   Film,
@@ -110,6 +111,63 @@ function Poster({ n }: { n: number }) {
     />
   );
 }
+function ExamplePlayer({ e }: { e: Example }) {
+  const clip = previews[e.id];
+  const path = mediaPath(e.id);
+  return (
+    <figure id="watch" className="gd-player">
+      <video
+        controls
+        playsInline
+        preload="none"
+        aria-label={e.example + " rendered draft"}
+        poster={path + ".jpg"}
+        src={path + ".mp4"}
+      >
+        {clip.captions && (
+          <track
+            kind="captions"
+            label="English"
+            srcLang="en"
+            src={path + ".vtt"}
+          />
+        )}
+      </video>
+      <figcaption>
+        <div className="gd-clip-meta">
+          <span>
+            {e.id === "music-video" ? "Quick draft" : "Rendered example"} ·{" "}
+            {clock(clip.seconds)}
+          </span>
+          <a href={path + ".mp4"} download>
+            <Download />
+            MP4
+          </a>
+        </div>
+        {clip.focus}
+        {clip.track && (
+          <small>
+            {e.id !== "game-trailer" && <>Kokoro synthetic speech · </>}English
+            captions
+            <br />
+            Music excerpt from{" "}
+            <a
+              href={
+                "https://incompetech.com/music/royalty-free/index.html?isrc=" +
+                clip.track[1]
+              }
+            >
+              {clip.track[0]}
+            </a>{" "}
+            by Kevin MacLeod ·{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{" "}
+            · Edited and mixed
+          </small>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
 function Formats() {
   const [filter, choose] = useState(filters[0]);
   return (
@@ -134,7 +192,13 @@ function Formats() {
           const Mark = marks[n];
           return (
             <a className="gd-card" key={e.id} href={"#" + e.id}>
-              <Poster n={n} />
+              <div className="gd-cover">
+                <Poster n={n} />
+                <span>
+                  <Play fill="currentColor" aria-hidden="true" />{" "}
+                  {clock(previews[e.id].seconds)}
+                </span>
+              </div>
               <div className="gd-cardcopy">
                 <h3>
                   <Mark />
@@ -266,13 +330,12 @@ function Resources() {
       </div>
       <h2>Try it with the tools you have</h2>
       <p>
-        The guide, examples and storyboard editor are public. Local commands
-        require the{" "}
+        No account is needed to watch the examples or edit a storyboard. To run
+        the commands locally, install the public{" "}
         <a href={skillsRepo}>
           skills repository <ArrowUpRight />
         </a>{" "}
-        or an installed copy. A private repository may show a 404 if your
-        account lacks access.
+        or use your existing installation.
       </p>
       <details>
         <summary>
@@ -329,8 +392,8 @@ function Resources() {
           Edit the storyboard, confirm timings and ask for the creator’s review.{" "}
           <a href={director}>
             Read the skill instructions <ArrowUpRight />
-          </a>{" "}
-          if you have access.
+          </a>
+          .
         </p>
       </details>
       <details>
@@ -386,7 +449,9 @@ function Lesson({ e }: { e: Example }) {
     e.id +
     '/scripts/quick.mjs"\nnode "$Q" plan check ' +
     e.id +
-    '.json\nnode "$Q" ' +
+    ".json\nnode " +
+    (e.id === "slides" ? "--import ./slides-compat.mjs " : "") +
+    '"$Q" ' +
     e.id +
     ' "' +
     e.example +
@@ -405,7 +470,7 @@ function Lesson({ e }: { e: Example }) {
       <div className="gd-intro">
         <div>
           <div className="gd-tag">
-            {e.title} <span>·</span> {duration(e)} seconds
+            {e.title} <span>·</span> {duration(e)}s plan
           </div>
           <h1>{e.example}</h1>
           <p>{e.summary}</p>
@@ -417,7 +482,7 @@ function Lesson({ e }: { e: Example }) {
             </a>
           </div>
         </div>
-        <Poster n={n} />
+        <ExamplePlayer key={e.id} e={e} />
       </div>
       <div className="gd-lesson-body">
         <div>
@@ -459,6 +524,10 @@ function Lesson({ e }: { e: Example }) {
             </div>
           )}
           <h2>Plan the cut</h2>
+          <p>
+            This {duration(e)}-second storyboard is a starting point. Compare
+            its timing and visual ideas with the render above.
+          </p>
           <p>{e.motif}</p>
           <ol className="gd-beats">
             {e.beats.map(([secs, title, line]) => {
@@ -477,28 +546,6 @@ function Lesson({ e }: { e: Example }) {
               );
             })}
           </ol>
-          {e.id === "music-video" && (
-            <>
-              <h2 id="watch">Watch the quick draft</h2>
-              <p>
-                Here’s the actual 12-second output from the music-video skill.
-                Listen for the instrumental under the type. The painted cover is
-                a style reference.
-              </p>
-              <video
-                controls
-                preload="metadata"
-                playsInline
-                aria-label="Afterglow, a lyric timing test with instrumental chip music"
-                src="./examples/afterglow.mp4"
-              />
-              <small>
-                Instrumental only. The four lines are listed above. The skill
-                screened 360 frames for flashes and reported no hits. This
-                screening is not a certification.
-              </small>
-            </>
-          )}
           <h2>Review the result</h2>
           <p>{e.tryIt}</p>
           {e.quick && (
@@ -519,7 +566,30 @@ function Lesson({ e }: { e: Example }) {
                 <Download />
                 Download {e.id}.json
               </a>
+              {e.id === "slides" && (
+                <p>
+                  With Node 24, save{" "}
+                  <a href="./examples/slides-compat.mjs" download>
+                    slides-compat.mjs
+                  </a>{" "}
+                  next to the plan. It corrects line breaks in the slides script
+                  at revision 457a6eb in memory. The skills checkout stays
+                  unchanged.
+                </p>
+              )}
               <Code text={sampleCode} />
+              {e.id !== "music-video" && (
+                <p>
+                  The quick plan creates the base draft. The example above adds
+                  a music mix
+                  {e.id === "documentary"
+                    ? " and a feeding diagram, with a shorter end card"
+                    : e.id === "slides"
+                      ? " and a rooftop sketch"
+                      : ""}
+                  .
+                </p>
+              )}
               <p>
                 Review <code>draft.mp4</code> alongside the generated treatment
                 and storyboard drafts. Record real choices and approvals before
@@ -559,10 +629,26 @@ function Lesson({ e }: { e: Example }) {
               Director walkthrough ZIP
             </a>
           )}
-          {n === 1 && (
-            <a href="#watch">
-              <Play />
-              Watch the draft
+          {previews[e.id].captions && (
+            <a href={mediaPath(e.id) + ".vtt"} download>
+              <Download />
+              English captions
+            </a>
+          )}
+          {e.id === "data-story" && (
+            <a href="./examples/bicycles.csv" download>
+              <Download />
+              Synthetic data CSV
+            </a>
+          )}
+          {e.id === "math" && (
+            <a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums">
+              OpenStax · Pendulums <ArrowUpRight />
+            </a>
+          )}
+          {e.id === "lesson" && (
+            <a href="https://www.fs.usda.gov/wildflowers/pollinators/What_is_Pollination/index.shtml">
+              US Forest Service · Pollination <ArrowUpRight />
             </a>
           )}
           <a href={editor}>
@@ -658,9 +744,8 @@ export default function Guide() {
                 AnimSpec <em>video.</em>
               </h1>
               <p>
-                From documentaries to music videos, learn how to turn a brief
-                into a storyboard with worked examples and prompts you can
-                reuse.
+                Watch a rendered example in each of nine formats. Then follow
+                the shot list and adapt the Director prompt for your own film.
               </p>
               <div className="gd-actions">
                 <a className="gd-button" href="#formats">

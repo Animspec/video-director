@@ -152,3 +152,38 @@ test("guide worksheets, quick plans and multi-skill walkthroughs", () => {
     }
   }
 });
+
+import { previews, mediaPath } from "../src/previews.ts";
+test("all nine examples have playable media, posters and matching credits", () => {
+  assert.deepEqual(
+    Object.keys(previews).sort(),
+    examples.map((e) => e.id).sort(),
+  );
+  const docs = readFileSync("public/llms.txt", "utf8");
+  assert.equal(docs, readFileSync("public/llm.txt", "utf8"));
+  for (const { id } of examples) {
+    const clip = previews[id],
+      path = join("public", mediaPath(id));
+    const movie = readFileSync(path + ".mp4");
+    assert.equal(movie.toString("ascii", 4, 8), "ftyp");
+    assert(movie.includes("avc1") && movie.includes("mp4a"));
+    assert.equal(readFileSync(path + ".jpg").readUInt16BE(0), 0xffd8);
+    assert(docs.includes(mediaPath(id).slice(1) + ".mp4"));
+    if (!clip.track) {
+      assert.equal(id, "music-video");
+      continue;
+    }
+    assert(movie.includes(clip.track[1]) && movie.includes("CC BY 4.0"));
+    assert(docs.includes(clip.track[1]));
+    assert(clip.captions);
+    const vtt = readFileSync(path + ".vtt", "utf8");
+    assert(vtt.startsWith("WEBVTT"));
+    const cues = [...vtt.matchAll(/00:00:([\d.]+) --> 00:00:([\d.]+)/g)];
+    assert(cues.length >= 3);
+    let end = 0;
+    for (const [, a, b] of cues) {
+      assert(+a >= end && +b > +a && +b <= clip.seconds + 0.5);
+      end = +b;
+    }
+  }
+});

@@ -1428,7 +1428,7 @@ function Editor({ initial }: { initial: Project }) {
                 <small>
                   Validate production.json with the{" "}
                   <a href={director} target="_blank" rel="noreferrer">
-                    director CLI (access required)
+                    director CLI
                   </a>{" "}
                   before rendering each section.
                 </small>
@@ -1479,7 +1479,7 @@ function Editor({ initial }: { initial: Project }) {
                 Exports contain planning files and any imported images. Render
                 the final film with the{" "}
                 <a target="_blank" rel="noreferrer" href={director}>
-                  AnimSpec skills (access required)
+                  AnimSpec skills
                 </a>
                 .
               </p>
@@ -1634,7 +1634,7 @@ function Editor({ initial }: { initial: Project }) {
               {[
                 [guide, "Character field guide"],
                 ["./#workflow", "Director Guide"],
-                [director, "Director skill (access required)"],
+                [director, "Director skill"],
                 ["./beyond-the-clouds.zip", "Download example draft"],
                 ["./blank.json", "Blank project template"],
                 [repo, "GitHub and setup instructions"],

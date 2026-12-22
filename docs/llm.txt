@@ -1,10 +1,10 @@
 # AnimSpec Director Guide
 
-> Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. The browser preview plays stills in sequence. Camera moves and sound cues describe the intended render.
+> Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. Each format page plays an MP4 on demand. The storyboard editor plays stills in sequence. Camera moves and sound cues describe the intended render.
 
 ## Start here
 
-- [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Running skills requires an installed copy or repository access.
+- [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Install the [public skills](https://github.com/Animspec/animspec-skills) to run commands locally.
 - [Storyboard editor](https://animspec.github.io/video-director/?editor) opens Beyond the Clouds, a six-shot, 30-second example, or the last local session. Use the project menu to create a film or open a saved JSON file.
 - [Example project](https://animspec.github.io/video-director/beyond-the-clouds.json) and [blank template](https://animspec.github.io/video-director/blank.json) use editor format version 1.
 - [Draft ZIP](https://animspec.github.io/video-director/beyond-the-clouds.zip) includes the sample treatment, storyboard, character bible and project. Approvals are empty.
@@ -18,7 +18,22 @@
 - [Game trailers](https://animspec.github.io/video-director/#game-trailer), [motion comics](https://animspec.github.io/video-director/#comic) and [animated lessons](https://animspec.github.io/video-director/#lesson).
 - [Data stories](https://animspec.github.io/video-director/#data-story) and [math and science](https://animspec.github.io/video-director/#math).
 
-Quick plans for documentary, music-video, podcast and slides are inputs for quick.mjs. The two walkthrough ZIPs contain draft director documents. Editor JSON uses a separate format. Only the music-video quick plan has a rendered sample.
+Quick plans for documentary, music-video, podcast and slides are inputs for quick.mjs. The two walkthrough ZIPs contain draft director documents. Editor JSON uses a separate format. Quick plans produce base drafts. The guide adds music and custom diagrams, trims the documentary and uses a [Node 24 slides newline fix](https://animspec.github.io/video-director/examples/slides-compat.mjs) with skills revision 457a6eb.
+
+## Rendered examples
+
+The eight new examples use edited music excerpts by Kevin MacLeod under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve the attribution when sharing. Spoken parts use synthetic Kokoro voices. The game trailer is instrumental. Afterglow keeps its original chip music.
+
+- [documentary MP4](https://animspec.github.io/video-director/examples/documentary.mp4) · [English captions](https://animspec.github.io/video-director/examples/documentary.vtt) · [Fluidscape](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100393)
+- [slides MP4](https://animspec.github.io/video-director/examples/slides.mp4) · [English captions](https://animspec.github.io/video-director/examples/slides.vtt) · [Inspired](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022)
+- [podcast MP4](https://animspec.github.io/video-director/examples/podcast.mp4) · [English captions](https://animspec.github.io/video-director/examples/podcast.vtt) · [Bossa Antigua](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700069)
+- [game-trailer MP4](https://animspec.github.io/video-director/examples/game-trailer.mp4) · [English captions](https://animspec.github.io/video-director/examples/game-trailer.vtt) · [Digital Lemonade](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010)
+- [lesson MP4](https://animspec.github.io/video-director/examples/lesson.mp4) · [English captions](https://animspec.github.io/video-director/examples/lesson.vtt) · [Carefree](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037)
+- [comic MP4](https://animspec.github.io/video-director/examples/comic.mp4) · [English captions](https://animspec.github.io/video-director/examples/comic.vtt) · [Night on the Docks - Piano](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100135)
+- [data-story MP4](https://animspec.github.io/video-director/examples/data-story.mp4) · [English captions](https://animspec.github.io/video-director/examples/data-story.vtt) · [Wallpaper](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100843)
+- [math MP4](https://animspec.github.io/video-director/examples/math.mp4) · [English captions](https://animspec.github.io/video-director/examples/math.vtt) · [Dream Culture](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046)
+
+The [bicycle counts](https://animspec.github.io/video-director/examples/bicycles.csv) are fictional. The pendulum results are simulated. The motion comic uses AI-generated illustrations. The whale feeding diagram is a simplified reconstruction.
 
 ## Direct a project
 
