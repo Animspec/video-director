@@ -187,3 +187,17 @@ test("all nine examples have playable media, posters and matching credits", () =
     }
   }
 });
+
+test("Porchlight pairs a silent web clip with the interactive study", () => {
+  const path = "public/examples/porchlight";
+  const movie = readFileSync(path + ".mp4");
+  assert(movie.includes("avc1") && !movie.includes("mp4a"));
+  assert(movie.indexOf("moov") < movie.indexOf("mdat"));
+  assert.equal(readFileSync(path + ".webp").toString("ascii", 8, 12), "WEBP");
+  const viewer = readFileSync(path + ".html", "utf8");
+  assert(viewer.includes("../#watch-porchlight"));
+  assert(viewer.includes("Rainy dusk") && viewer.includes("Autumn morning"));
+  const docs = readFileSync("public/llms.txt", "utf8");
+  for (const url of ["#watch-porchlight", "examples/porchlight.mp4", "examples/porchlight.html"])
+    assert(docs.includes(url));
+});
