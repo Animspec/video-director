@@ -143,7 +143,8 @@ for (const e of examples) {
 }
 
 // These are director working documents. No user's answers or approvals are supplied.
-import { strToU8, zipSync } from "fflate";
+import { strToU8 } from "fflate";
+import { saveSample } from "./sample-zip.mjs";
 import { questions } from "../src/model.ts";
 const outlines = {
   documentary: {
@@ -255,12 +256,9 @@ for (const [id, o] of Object.entries(outlines)) {
         ? "\nReference for the feeding sequence · " + url + "\n"
         : ""),
   };
-  writeFileSync(
-    "public/examples/" + id + "-director.zip",
-    zipSync(
-      Object.fromEntries(
-        Object.entries(files).map(([k, v]) => [k, strToU8(v)]),
-      ),
-    ),
+  saveSample(
+    "examples/" + id + "-director",
+    e.example,
+    Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)])),
   );
 }

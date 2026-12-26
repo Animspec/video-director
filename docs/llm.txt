@@ -2,6 +2,10 @@
 
 > Learn the Director skill with nine worked examples, reusable prompts and downloadable worksheets. Build a treatment, cast, timed storyboard and a production handoff for the AnimSpec director skill. Each format page plays an MP4 on demand beneath the shot list. The Watch example link jumps to the player. For direct links use #watch- followed by the format ID, for example [Watch the documentary](https://animspec.github.io/video-director/#watch-documentary). The storyboard editor plays stills in sequence. Camera moves and sound cues describe the intended render.
 
+## Licensing and reuse
+
+[Licensing and reuse](https://animspec.github.io/video-director/licensing.html) covers Apache-2.0 code and CC BY 4.0 teaching material. Guide text, worksheets, original teaching artwork, the sample planning documents and the silent Porchlight study may be adapted commercially with attribution. Credit the creators, link the source and license, retain notices and describe changes. Juno is preview only. Exclude private work and branding. Respect third-party terms and keep separate credits with each asset. Do not apply these licenses to user uploads or original user work.
+
 ## Start here
 
 - [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Install the [public skills](https://github.com/Animspec/animspec-skills) to run commands locally.
