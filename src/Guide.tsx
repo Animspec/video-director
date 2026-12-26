@@ -24,6 +24,7 @@ import {
   ChartColumn,
   Presentation,
   Orbit,
+  Layers,
   Play,
 } from "lucide-react";
 import { examples, duration, prompt, type Example } from "./examples.ts";
@@ -211,6 +212,7 @@ function Formats() {
           );
         })}
       </div>
+      <Porchlight />
       <div className="gd-more">
         <h3>Build a scene with other skills</h3>
         <p>
@@ -224,6 +226,63 @@ function Formats() {
           Explore the Character Field Guide <ArrowUpRight />
         </a>
       </div>
+    </section>
+  );
+}
+function Porchlight() {
+  const path = "./examples/porchlight";
+  return (
+    <section
+      id="watch-porchlight"
+      className="gd-study"
+      aria-labelledby="study-title"
+      tabIndex={-1}
+    >
+      <div>
+        <div className="gd-tag">
+          <Layers aria-hidden="true" />
+          Scene study
+        </div>
+        <h2 id="study-title">Autumn at Porchlight</h2>
+        <p>
+          Watch <a href={guide + "casting-call/"}>Alba Spool</a> pass behind
+          the streetlamp, then in front of the bench. She glances down at the
+          sleeping cat without breaking stride.
+        </p>
+        <p>
+          Open the layer viewer and switch to rainy dusk. The weather changes
+          while the camera stays in place. Switch back and hide Alba to see
+          what keeps moving behind her.
+        </p>
+        <div className="gd-actions">
+          <a className="gd-button" href={path + ".html"}>
+            Explore the layers <ArrowRight />
+          </a>
+          <a
+            href={
+              skillsRepo + "/blob/main/skills/animspec-background/references/autumn.md"
+            }
+          >
+            How it was built <ArrowUpRight />
+          </a>
+        </div>
+      </div>
+      <figure className="gd-player">
+        <video
+          controls
+          playsInline
+          preload="none"
+          aria-label="Autumn at Porchlight, a silent walk past the café"
+          poster={path + ".webp"}
+          src={path + ".mp4"}
+        />
+        <figcaption className="gd-clip-meta">
+          <span>Silent animation · 0:15 · 24 fps</span>
+          <a href={path + ".mp4"} download>
+            <Download /> MP4
+          </a>
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -708,7 +767,7 @@ export default function Guide() {
     if (target instanceof HTMLDetailsElement) target.open = true;
     if (!target) window.scrollTo(0, 0);
     else {
-      if (target.classList.contains("gd-watch-title"))
+      if (target.matches(".gd-watch-title, .gd-study"))
         target.focus({ preventScroll: true });
       target.scrollIntoView();
     }
@@ -727,6 +786,7 @@ export default function Guide() {
             onClick={() => toggle(false)}
           >
             <a href="#formats">Video formats</a>
+            <a href="#watch-porchlight">Scene study</a>
             <a href="#workflow">How it works</a>
             <a href="#tools">Resources</a>
           </nav>

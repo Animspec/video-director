@@ -10,6 +10,10 @@
 - [Draft ZIP](https://animspec.github.io/video-director/beyond-the-clouds.zip) includes the sample treatment, storyboard, character bible and project. Approvals are empty.
 - [Character field guide](https://animspec.github.io/character-guide/) demonstrates five original performances. Check permissions independently. Juno is preview only.
 
+## Scene study
+
+[Autumn at Porchlight](https://animspec.github.io/video-director/#watch-porchlight) is a silent [15-second MP4](https://animspec.github.io/video-director/examples/porchlight.mp4). In the [interactive viewer](https://animspec.github.io/video-director/examples/porchlight.html), compare rainy dusk and autumn morning at frame 145. Hide Alba Spool from Casting Call, toggle leaves or check planted feet. The [animspec-background walkthrough](https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-background/references/autumn.md) includes the source and render commands.
+
 ## Format examples
 
 - [Documentaries](https://animspec.github.io/video-director/#documentary) · [Director walkthrough](https://animspec.github.io/video-director/examples/documentary-director.zip) · source-based narration with a comic insert.

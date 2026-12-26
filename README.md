@@ -6,6 +6,12 @@ Learn the AnimSpec Director skill by working through a real planning decision. E
 
 The website, editor and downloads are public. For local skill commands, install the public [animspec-skills](https://github.com/Animspec/animspec-skills) repository. No account is needed to use the editor.
 
+## Scene study
+
+[Autumn at Porchlight](https://animspec.github.io/video-director/#watch-porchlight) pairs [Alba Spool](https://animspec.github.io/character-guide/casting-call/) with a layered café set. Play the [silent clip](public/examples/porchlight.mp4) or [explore the layers](https://animspec.github.io/video-director/examples/porchlight.html) to compare two versions of the same camera move.
+
+To refresh the study, follow the [background example](https://github.com/Animspec/animspec-skills/blob/b3dad635ed5e2c11d4df311bcda70bb666b29390/skills/animspec-background/references/autumn.md) in animspec-skills ([Apache 2.0](public/skills-license.txt)). The poster is its preview.webp. The web copy keeps all 360 frames at 24 fps. Encode the original MP4 with FFmpeg using `-vf scale=960:540:flags=lanczos -c:v libx264 -preset slow -crf 23 -movflags +faststart -an`. The standalone viewer adapts Porchlight-study.html with a return link, mobile controls, accessible labels and playback that pauses in hidden tabs.
+
 ## Example files
 
 - [Documentary walkthrough](public/examples/documentary-director.zip) and [music-video walkthrough](public/examples/music-video-director.zip) include a proposed treatment and storyboard for a production spanning two skills. Fill in real answers and approvals before the handoff.

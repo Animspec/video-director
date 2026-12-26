@@ -858,3 +858,38 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.gd-study {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: clamp(26px, 4vw, 64px);
+  margin-top: 44px;
+  padding-top: 42px;
+  border-top: 1px solid var(--edge);
+  scroll-margin-top: 12px;
+}
+.gd-study:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.gd-study h2 {
+  margin: 12px 0 16px;
+}
+.gd-study p {
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 12px 0 0;
+}
+.gd-study .gd-actions {
+  margin-top: 22px;
+  font-size: 14px;
+  gap: 18px;
+}
+@media (max-width: 920px) {
+  .gd-study {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+    padding-top: 30px;
+  }
+}
