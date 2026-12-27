@@ -334,8 +334,12 @@ export const examples: Example[] = [
   },
 ];
 export const duration = (e: Example) => e.beats.reduce((n, b) => n + b[0], 0);
+export const characterGuide = "https://github.com/Animspec/character-guide";
+const castPrompt = `Before drawing a new character, consult the AnimSpec Character Guide (${characterGuide}). Even offline, show the silhouette and one signature gesture against the scene at shot size. Reuse approved designs and skip this step for scenes without characters.`;
+export const commonPrompt = `Use animspec-director to plan my video. Ask me what the story means, how it should feel, which references inspire me and what to avoid. Wait for my answers. ${castPrompt} Check the skills available to you and propose three distinct visual directions. Show me a still for each. Once I choose, draft a timed storyboard and tell me which skill will build each section. Ask before recording any approval or making a final render.`;
+
 export function prompt(e: Example) {
   return `Use animspec-director to help me plan this project. ${e.brief}
 
-Start by asking what the piece means to me, how it should feel, which references I like and what to avoid. Wait for my answers. Check the available skills, then show me three distinct directions with a visual example of each. Wait for my pick before drafting a timed storyboard. Use animspec-${e.id} for the format-specific work. Keep my approvals in my own words and ask before a final render.`;
+Start by asking what the piece means to me, how it should feel, which references I like and what to avoid. Wait for my answers. ${castPrompt} Check the available skills, then show me three distinct directions with a visual example of each. Wait for my pick before drafting a timed storyboard. Use animspec-${e.id} for the format-specific work. Keep my approvals in my own words and ask before a final render.`;
 }

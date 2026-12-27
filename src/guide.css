@@ -299,7 +299,7 @@
   font-weight: 520;
   color: #eee9ff;
 }
-.gd-more a {
+.gd-more > a {
   font-size: 14px;
   margin-top: 12px;
 }
@@ -397,6 +397,7 @@
   color: var(--accent);
 }
 .gd details p {
+  overflow-wrap: anywhere;
   max-width: 85ch;
   margin: 15px 0;
 }

@@ -34,7 +34,7 @@ Open [the editor](https://animspec.github.io/video-director/?editor) and press *
 
 1. Open the project menu beside the logo. Choose **New project** and answer all four questions in **Brief**.
 2. Compare and rewrite three approaches in **Direction**. Choose one and specify the concept, statement, recurring motif and signature color. The supplied looks illustrate the example story.
-3. In **Cast**, describe any original characters. Leave the cast empty for a film without named performers.
+3. In **Cast**, consult the [AnimSpec Character Guide](https://github.com/Animspec/character-guide) before drawing a new character. Check their silhouette and gesture against the set at shot size. Reuse approved designs. Leave the cast empty for a film without named performers.
 4. In **Storyboard**, add shots and upload your own reference images (PNG, JPEG or WebP up to 6 MB each). Choose cast members, the production skill and the method for each shot. Adjust duration and order in **Timeline**. Each shot becomes one contiguous section.
 5. In **Production**, review the generated files and enter your own approval words. Changes to the plan clear the storyboard and direction decisions. Changes to characters also clear the cast decision.
 6. Use **Export project** for an editable JSON, a draft ZIP or a checked production ZIP. To reopen a ZIP, extract it and select the root project.json in the project menu.

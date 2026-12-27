@@ -27,7 +27,7 @@ import {
   Layers,
   Play,
 } from "lucide-react";
-import { examples, duration, prompt, type Example } from "./examples.ts";
+import { examples, duration, prompt, commonPrompt, characterGuide, type Example } from "./examples.ts";
 import { guide, repo, director, questions, clock } from "./model.ts";
 import { previews, mediaPath } from "./previews.ts";
 import "./guide.css";
@@ -50,8 +50,6 @@ const filters = [
   "Talk & teach",
   "Data & design",
 ];
-const commonPrompt =
-  "Use animspec-director to plan my video. Ask me what the story means, how it should feel, which references inspire me and what to avoid. Wait for my answers. Check the skills available to you and propose three distinct visual directions. Show me a still for each. Once I choose, draft a timed storyboard and tell me which skill will build each section. Ask before recording any approval or making a final render.";
 function CopyButton({
   value,
   title = "Copy prompt",
@@ -216,14 +214,19 @@ function Formats() {
       <div className="gd-more">
         <h3>Build a scene with other skills</h3>
         <p>
+          Before drawing a new character, start with the{" "}
+          <a href={characterGuide}>AnimSpec Character Guide</a>. Try one gesture
+          against the background at the size it will appear on screen.
+        </p>
+        <p>
           Use <strong>animspec-character</strong> for a recurring cast,{" "}
           <strong>animspec-pixel-sprite</strong> for pixel scenes,{" "}
           <strong>animspec-trace</strong> to animate a drawing and{" "}
           <strong>animspec-audio</strong> for voices, music and effects. A
           director can combine them in one film.
         </p>
-        <a href={guide}>
-          Explore the Character Field Guide <ArrowUpRight />
+        <a href={guide + "#gallery"}>
+          Explore the character gallery <ArrowUpRight />
         </a>
       </div>
     </section>

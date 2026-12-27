@@ -101,7 +101,18 @@ test("a reviewed plan passes the director format and preserves the treatment has
 });
 
 import { readFileSync } from "node:fs";
-import { examples, prompt } from "../src/examples.ts";
+import { examples, prompt, commonPrompt } from "../src/examples.ts";
+
+test("copied prompts point to the Character Guide before any visual examples", () => {
+  const url = "https://github.com/Animspec/character-guide";
+  for (const text of [commonPrompt, ...examples.map(prompt)]) {
+    const link = text.indexOf(url);
+    assert(link > 0);
+    assert(link < text.indexOf("three distinct"));
+    assert.match(text, /scenes without characters/);
+  }
+  assert(readFileSync("public/llms.txt", "utf8").includes(url));
+});
 import { parseTreatment, parseBoard } from "../src/parsers.js";
 test("guide worksheets, quick plans and multi-skill walkthroughs", () => {
   const skills = process.env.SKILLS && resolve(process.env.SKILLS);

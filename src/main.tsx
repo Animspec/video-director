@@ -61,6 +61,7 @@ import {
 import "./style.css";
 import Guide from "./Guide.tsx";
 import { BOARD_METHODS } from "./parsers.js";
+import { characterGuide } from "./examples.ts";
 import {
   blank,
   demo,
@@ -1141,8 +1142,12 @@ function Editor({ initial }: { initial: Project }) {
               </button>
             </div>
             <p>
-              Keep one character bible across the film. Assign characters from
-              the shot details panel.
+              Designing someone new? Start with the{" "}
+              <a href={characterGuide} target="_blank" rel="noreferrer">
+                AnimSpec Character Guide
+              </a>{" "}
+              and test a gesture against the set. Reuse approved designs from
+              one character bible and assign the cast in shot details.
             </p>
             {p.cast.length > 0 && (
               <div className="panel stack">
