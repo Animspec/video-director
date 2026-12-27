@@ -4,7 +4,7 @@
 
 Use animspec-director to help me plan this project. Plan a 30-second visual experiment with an ideal pendulum. Compare two lengths while holding gravity and a small starting angle fixed. Show the measured periods and distinguish simulation from observation.
 
-Start by asking what the piece means to me, how it should feel, which references I like and what to avoid. Wait for my answers. Check the available skills, then show me three distinct directions with a visual example of each. Wait for my pick before drafting a timed storyboard. Use animspec-math for the format-specific work. Keep my approvals in my own words and ask before a final render.
+Start by asking what the piece means to me, how it should feel, which references I like and what to avoid. Wait for my answers. Before drawing a new character, consult the AnimSpec Character Guide (https://github.com/Animspec/character-guide). Even offline, show the silhouette and one signature gesture against the scene at shot size. Reuse approved designs and skip this step for scenes without characters. Check the available skills, then show me three distinct directions with a visual example of each. Wait for my pick before drafting a timed storyboard. Use animspec-math for the format-specific work. Keep my approvals in my own words and ask before a final render.
 
 ## What to bring
 
