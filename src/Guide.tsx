@@ -843,6 +843,7 @@ export default function Guide() {
         <div className="gd-width">
           <span>AnimSpec Director Guide</span>
           <a href={guide}>Character Guide</a>
+          <a href="./licensing.html">Licensing &amp; reuse</a>
           <a href="./llms.txt">AI guide</a>
           <a href={repo}>
             GitHub <ArrowUpRight />

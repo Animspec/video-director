@@ -6,6 +6,10 @@ Learn the AnimSpec Director skill by working through a real planning decision. E
 
 The website, editor and downloads are public. For local skill commands, install the public [animspec-skills](https://github.com/Animspec/animspec-skills) repository. No account is needed to use the editor.
 
+## Licensing and reuse
+
+The original code is licensed under [Apache 2.0](LICENSE). Guide text, worksheets, original teaching artwork, the sample planning documents and the silent Porchlight study are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent the contributors hold the rights. Keep the [soundtrack credits](#soundtracks) with the films and see the [third-party notices](public/third-party.txt). Juno is preview only. Your own projects keep their existing terms. AnimSpec logos and branding are reserved. See [Licensing & reuse](https://animspec.github.io/video-director/licensing.html) for scope, exceptions and a credit example.
+
 ## Scene study
 
 [Autumn at Porchlight](https://animspec.github.io/video-director/#watch-porchlight) pairs [Alba Spool](https://animspec.github.io/character-guide/casting-call/) with a layered café set. Play the [silent clip](public/examples/porchlight.mp4) or [explore the layers](https://animspec.github.io/video-director/examples/porchlight.html) to compare two versions of the same camera move.

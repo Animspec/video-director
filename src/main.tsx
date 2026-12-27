@@ -1638,6 +1638,7 @@ function Editor({ initial }: { initial: Project }) {
                 ["./beyond-the-clouds.zip", "Download example draft"],
                 ["./blank.json", "Blank project template"],
                 [repo, "GitHub and setup instructions"],
+                ["./licensing.html", "Licensing & reuse"],
                 ["./llms.txt", "AI guide"],
               ].map(([url, text]) => (
                 <a href={url} key={url} target="_blank" rel="noreferrer">

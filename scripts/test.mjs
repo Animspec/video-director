@@ -201,3 +201,22 @@ test("Porchlight pairs a silent web clip with the interactive study", () => {
   for (const url of ["#watch-porchlight", "examples/porchlight.mp4", "examples/porchlight.html"])
     assert(docs.includes(url));
 });
+
+test("only published sample archives carry the guide's CC license", async () => {
+  const terms = readFileSync("public/CC-BY-4.0.txt");
+  assert.deepEqual(readFileSync("LICENSE"), readFileSync("public/skills-license.txt"));
+  for (const path of [
+    "beyond-the-clouds.zip",
+    "examples/documentary-director.zip",
+    "examples/music-video-director.zip",
+  ]) {
+    const files = unzipSync(readFileSync("public/" + path));
+    const credit = strFromU8(files["CREDIT.txt"]);
+    assert(credit.includes("https://animspec.github.io/video-director/" + path));
+    assert(credit.includes("https://creativecommons.org/licenses/by/4.0/"));
+    assert.deepEqual(Buffer.from(files["CC-BY-4.0.txt"]), terms);
+  }
+  const draft = unzipSync(await bundle(blank(), false));
+  assert(!draft["CREDIT.txt"] && !draft["CC-BY-4.0.txt"]);
+  assert(strFromU8(draft["README.md"]).includes("licensing.html"));
+});

@@ -399,7 +399,7 @@ export async function bundle(p: Project, final: boolean) {
     (final
       ? "Run node /path/to/animspec-director/scripts/director.mjs check production.json from this directory. Build each section project with the specified skill, then link it using director.mjs link shot-01/project.json production.json shot-01 (replace both shot IDs)."
       : "This is a draft. Reopen project.json in Video Director and complete the production checklist before handing it off.") +
-    "\n\nThe top-level project.json is an editable Video Director session. The section projects are created separately. Sound, camera and casting are instructions for the artist. The sample contact sheet is available at https://animspec.github.io/video-director/beyond.png in row order. Uploaded references are embedded in project.json. Only share files that you have permission to distribute.\n\n" +
+    "\n\nThe top-level project.json is an editable Video Director session. The section projects are created separately. Sound, camera and casting are instructions for the artist. The sample contact sheet is available at https://animspec.github.io/video-director/beyond.png in row order. Uploaded references are embedded in project.json. Only share files that you have permission to distribute. If you reuse guide material, keep its credits and see https://animspec.github.io/video-director/licensing.html for the applicable terms. Your own work keeps its existing terms.\n\n" +
     director +
     "\n";
   return zipSync(
