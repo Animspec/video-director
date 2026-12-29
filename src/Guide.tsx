@@ -211,6 +211,7 @@ function Formats() {
         })}
       </div>
       <Porchlight />
+      <WorldFilms />
       <div className="gd-more">
         <h3>Build a scene with other skills</h3>
         <p>
@@ -221,6 +222,8 @@ function Formats() {
         <p>
           Use <strong>animspec-character</strong> for a recurring cast,{" "}
           <strong>animspec-pixel-sprite</strong> for pixel scenes,{" "}
+          <a href={skillsRepo + "/tree/main/skills/animspec-world"}>animspec-world</a>{" "}
+          for reusable maps and sprite cues,{" "}
           <strong>animspec-trace</strong> to animate a drawing and{" "}
           <strong>animspec-audio</strong> for voices, music and effects. A
           director can combine them in one film.
@@ -231,6 +234,74 @@ function Formats() {
       </div>
     </section>
   );
+}
+const worldFilms = [
+  {
+    id: "sunwake",
+    title: "Sunwake",
+    ratio: "16 / 9",
+    lesson: "Direct a journey",
+    hook: "Pip heads out to recover a stolen sun. How do we know which way to go when the map becomes a side view?",
+    watch: "At 00:10 trace the bends in the road. At 00:17 watch the bridge and the sky move at different speeds. Follow Pip’s direction across the cut.",
+    prompt: "Plan a one-minute original pixel adventure with animspec-director and animspec-world. Give the traveler one landmark. Show it first from above, then from the side. Mark the exit, entry and camera path for each shot. Let a gesture at the destination change how we understand the journey.",
+  },
+  {
+    id: "the-tide-machine",
+    title: "The Tide Machine",
+    ratio: "4 / 3",
+    lesson: "Turn a rule into a choice",
+    hook: "Clack needs one more night to break a pinball record. The ball has other plans.",
+    watch: "At 00:13 listen for the wrench and watch the gate. At 00:37 count how long the cursor stays on Keep Playing. What would we lose if it moved immediately?",
+    prompt: "Plan a one-minute original pixel film with animspec-director and animspec-world. Teach a game rule through action, show its cost, then give the hero a reason to break it. Script a pause before the choice. Mark two sprite events that trigger a prop and a sound. End on a visual consequence.",
+  },
+];
+
+function WorldFilms() {
+  const arcade = "https://animspec.github.io/arcade/";
+  return worldFilms.map((film) => {
+    const path = arcade + "films/" + film.id;
+    return (
+      <section
+        key={film.id}
+        id={"watch-" + film.id}
+        className="gd-study"
+        aria-labelledby={film.id + "-title"}
+        tabIndex={-1}
+      >
+        <div>
+          <div className="gd-tag"><Gamepad2 aria-hidden="true" />{film.lesson}</div>
+          <h2 id={film.id + "-title"}>{film.title}</h2>
+          <p>{film.hook}</p>
+          <p>{film.watch}</p>
+          <div className="gd-actions">
+            <CopyButton value={film.prompt + " Consult the AnimSpec Character Guide before designing the cast. Start with the treatment and wait for my review."} title="Copy exercise" />
+            <a href={arcade + "#" + film.id}>Jump to scenes in Arcade <ArrowUpRight /></a>
+          </div>
+        </div>
+        <figure className="gd-player">
+          <video
+            controls
+            playsInline
+            preload="none"
+            crossOrigin="anonymous"
+            aria-label={film.title}
+            style={{ aspectRatio: film.ratio }}
+            poster={path + ".webp"}
+            src={path + ".mp4"}
+          >
+            <track kind="captions" label="English" srcLang="en" src={path + ".vtt"} />
+          </video>
+          <figcaption>
+            <div className="gd-clip-meta">
+              <span>Scripted film · 1:00 · 24 fps</span>
+              <a href={path + ".mp4"} download><Download /> MP4</a>
+            </div>
+            Original score by OpenAI Sound · English sound captions
+          </figcaption>
+        </figure>
+      </section>
+    );
+  });
 }
 function Porchlight() {
   const path = "./examples/porchlight";
@@ -620,6 +691,13 @@ function Lesson({ e }: { e: Example }) {
           <ExamplePlayer key={e.id} e={e} />
           <h2>Review the result</h2>
           <p>{e.tryIt}</p>
+          {e.id === "game-trailer" && (
+            <p>
+              Try a longer story. Follow a camera through{" "}
+              <a href="#watch-sunwake">Sunwake</a> or turn a game rule into
+              a choice in <a href="#watch-the-tide-machine">The Tide Machine</a>.
+            </p>
+          )}
           {e.quick && (
             <>
               <h2>Run a quick draft</h2>
@@ -776,7 +854,11 @@ export default function Guide() {
     }
   }, [anchor, lesson]);
   return (
-    <div className="gd">
+    <div className="gd" onPlayCapture={(event) => {
+      for (const player of event.currentTarget.querySelectorAll("video")) {
+        if (player !== event.target) player.pause();
+      }
+    }}>
       <header>
         <div className="gd-width gd-nav">
           <a className="gd-brand" href="#home">
@@ -789,7 +871,7 @@ export default function Guide() {
             onClick={() => toggle(false)}
           >
             <a href="#formats">Video formats</a>
-            <a href="#watch-porchlight">Scene study</a>
+            <a href="#watch-porchlight">Scene studies</a>
             <a href="#workflow">How it works</a>
             <a href="#tools">Resources</a>
           </nav>

@@ -16,6 +16,13 @@ The original code is licensed under [Apache 2.0](LICENSE). Guide text, worksheet
 
 To refresh the study, follow the [background example](https://github.com/Animspec/animspec-skills/blob/b3dad635ed5e2c11d4df311bcda70bb666b29390/skills/animspec-background/references/autumn.md) in animspec-skills ([Apache 2.0](public/skills-license.txt)). The poster is its preview.webp. The web copy keeps all 360 frames at 24 fps. Encode the original MP4 with FFmpeg using `-vf scale=960:540:flags=lanczos -c:v libx264 -preset slow -crf 23 -movflags +faststart -an`. The standalone viewer adapts Porchlight-study.html with a return link, mobile controls, accessible labels and playback that pauses in hidden tabs.
 
+## One-minute scene studies
+
+- [Watch Sunwake](https://animspec.github.io/video-director/#watch-sunwake) to plan travel across a map and a side view.
+- [Watch The Tide Machine](https://animspec.github.io/video-director/#watch-the-tide-machine) to build a choice around a game rule.
+
+Each player includes a copyable planning exercise for [animspec-world](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-world) and Director. The players stream the original MP4s, posters and English sound captions from [Arcade](https://animspec.github.io/arcade/). The films are scripted. The guide’s teaching license does not cover these films or their original OpenAI Sound scores.
+
 ## Example files
 
 - [Documentary walkthrough](public/examples/documentary-director.zip) and [music-video walkthrough](public/examples/music-video-director.zip) include a proposed treatment and storyboard for a production spanning two skills. Fill in real answers and approvals before the handoff.
