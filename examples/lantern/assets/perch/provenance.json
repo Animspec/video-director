@@ -1,0 +1,73 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "perch",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      117.0,
+      120.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "6b6ce6afe65150565e37f0262bc0dead34083d01658296635317b6685a90c78e",
+      "bytes": 9999,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "cac585b54fad8713a9ffcbfb622b26f7c43e1d5569071989200ea8f63415a83d",
+      "bytes": 9653,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "9394817e7087e77b29127513b99588cc86c03197bbdc5b24208eebb1f169d9e9",
+      "bytes": 14123,
+      "role": "frame"
+    },
+    {
+      "path": "selection.json",
+      "sha256": "431a0579271b3dc79be0b1501584a58d1827a70578c0473f6b0a4d243d5f33b2",
+      "bytes": 459,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "43019c8a40b01651c00acb247504017cdfbef45da9c25bab3bfe660907452f05",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../out/perch/clean",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 3,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "431a0579271b3dc79be0b1501584a58d1827a70578c0473f6b0a4d243d5f33b2"
+  }
+}

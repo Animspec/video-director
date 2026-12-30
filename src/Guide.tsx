@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -210,6 +210,7 @@ function Formats() {
           );
         })}
       </div>
+      <Lantern />
       <Porchlight />
       <WorldFilms />
       <div className="gd-more">
@@ -233,6 +234,205 @@ function Formats() {
         </a>
       </div>
     </section>
+  );
+}
+const pixelLevels = [
+  {
+    name: "Classic",
+    note: "Use Pixel Sprite for a small character loop or a single RPG screen. Make the action readable in silhouette. Keep the native tools for a project that needs no external plugins.",
+    brief:
+      "Draw a simple 16-bit sailor idle loop on a single pier. Use native tools only.",
+  },
+  {
+    name: "Enhanced",
+    note: "Use World to align illustrated poses. Mark a support foot and a moving hand. Draw the approach, the instant of contact and the recovery. Rehearse against the actual background.",
+    brief:
+      "Create an arcade-quality fighting scene with two original fighters. Time a block to meet a jab. Show the pose strip and three frames around contact.",
+  },
+  {
+    name: "Cinematic",
+    note: "Plan the cuts as well as the poses. Follow the bird from the keeper’s palm to the beacon. Keep it moving right across the cut, then show how the light changes the harbor.",
+    brief:
+      "Make a 24-second cinematic pixel adventure. A harbor keeper releases a tiny firebird to guide a flock home and relight a lighthouse.",
+  },
+];
+const arcadeStudies = [
+  ["round", "Final Round", "Meet the glove at 1.50 s"],
+  ["sky", "Skybound Courier", "Change pose at the top of the jump"],
+  ["metro", "Metro Justice", "Give a half-second warning"],
+  ["bloom", "Rune Bloom", "Delay damage until the spell lands"],
+];
+const landmarks = [
+  [
+    2,
+    "Perch",
+    "Follow the keeper’s palm. The claw stays attached as she lifts her arm.",
+  ],
+  [
+    4.25,
+    "Release",
+    "Frame 102. The clip starts at 2 seconds and the release cue comes 2,250 ms later.",
+  ],
+  [
+    6.5,
+    "Cut",
+    "Watch the bird leave on the right and enter from the left. Its wing cycle continues.",
+  ],
+  [
+    16.75,
+    "Beacon",
+    "Frame 402. The firebird reaches the lamp. The beam opens and the windows follow.",
+  ],
+] as const;
+function Lantern() {
+  const [level, pick] = useState(2);
+  const [beat, mark] = useState(-1);
+  const player = useRef<HTMLVideoElement>(null);
+  const choice = pixelLevels[level];
+  return (
+    <>
+      <section
+        id="watch-lantern"
+        className="gd-study gd-lantern"
+        tabIndex={-1}
+        aria-labelledby="lamp-title"
+      >
+        <div>
+          <div className="gd-tag">
+            <Film /> Pixel film study
+          </div>
+          <h2 id="lamp-title">The Lantern Migration</h2>
+          <p>
+            One unlit lighthouse. One firebird small enough to hold. Can a
+            keeper bring the whole harbor back to life?
+          </p>
+          <p>
+            Pick a moment to pause on the exact frame, then press play to see
+            what follows.
+          </p>
+          <div className="gd-beats">
+            {landmarks.map(([t, label], i) => (
+              <button
+                key={label}
+                aria-pressed={beat === i}
+                onClick={() => {
+                  const video = player.current;
+                  if (!video) return;
+                  video.pause();
+                  video.currentTime = t;
+                  mark(i);
+                }}
+              >
+                {label} <span>{t.toFixed(2)}s</span>
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite">
+            {beat < 0
+              ? "Watch how one gesture connects the close shot, the flight and the return."
+              : landmarks[beat][2]}
+          </p>
+        </div>
+        <figure className="gd-player">
+          <video
+            ref={player}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="The Lantern Migration"
+            poster="./examples/lantern.webp"
+            src="./examples/lantern.mp4"
+            style={{ aspectRatio: "16 / 9" }}
+          >
+            <track
+              kind="captions"
+              label="English"
+              srcLang="en"
+              src="./examples/lantern.vtt"
+            />
+          </video>
+          <figcaption>
+            <div className="gd-clip-meta">
+              <span>Workflow study · 0:24 · 24 fps</span>
+              <a href="./examples/lantern.mp4" download>
+                <Download /> MP4
+              </a>
+            </div>
+            Original score by OpenAI Sound · English sound captions ·{" "}
+            <a href={repo + "/tree/main/examples/lantern"}>
+              Art, pose plans and code <ArrowUpRight />
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+      <section className="gd-levels" aria-label="Direct a pixel film">
+        <div>
+          <h3>Choose a production level</h3>
+          <p>
+            Director recommends a level from your brief. World can use the
+            optional Forge plugin for timed poses. Add “native only” to keep
+            plugins off.
+          </p>
+          <div className="gd-beats" role="group" aria-label="Production level">
+            {pixelLevels.map((item, i) => (
+              <button
+                key={item.name}
+                aria-pressed={level === i}
+                onClick={() => pick(i)}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <p>{choice.note}</p>
+          <blockquote>{choice.brief}</blockquote>
+          <div className="gd-actions">
+            <CopyButton
+              key={choice.name}
+              value={
+                choice.brief +
+                " Start with the AnimSpec Director treatment. Check the available tools and show me a rehearsal of the hardest action."
+              }
+              title="Copy brief"
+            />
+            <a
+              href={
+                skillsRepo +
+                "/tree/main/skills/animspec-world/references/performance.md"
+              }
+            >
+              Pose sheet guide <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3>Study the Arcade cast</h3>
+          <p>
+            Choose a film and open <strong>Inspect character poses</strong>{" "}
+            below the player. Compare how long each drawing stays on screen.
+          </p>
+          <div className="gd-arcade-links">
+            {arcadeStudies.map(([id, title, note]) => (
+              <a
+                key={id}
+                href={"https://animspec.github.io/arcade/enhanced/#" + id}
+              >
+                <img
+                  alt=""
+                  loading="lazy"
+                  src={"./examples/arcade-" + id + ".png"}
+                />
+                <span>
+                  {title}
+                  <small>{note}</small>
+                </span>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 const worldFilms = [
@@ -694,7 +894,7 @@ function Lesson({ e }: { e: Example }) {
           {e.id === "game-trailer" && (
             <p>
               Try a longer story. Follow a camera through{" "}
-              <a href="#watch-sunwake">Sunwake</a> or turn a game rule into
+              <a href="#watch-sunwake">Sunwake</a>, stage a handoff in <a href="#watch-lantern">The Lantern Migration</a> or turn a game rule into
               a choice in <a href="#watch-the-tide-machine">The Tide Machine</a>.
             </p>
           )}
@@ -871,7 +1071,7 @@ export default function Guide() {
             onClick={() => toggle(false)}
           >
             <a href="#formats">Video formats</a>
-            <a href="#watch-porchlight">Scene studies</a>
+            <a href="#watch-lantern">Scene studies</a>
             <a href="#workflow">How it works</a>
             <a href="#tools">Resources</a>
           </nav>

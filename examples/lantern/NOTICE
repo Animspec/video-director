@@ -1,0 +1,12 @@
+AnimSpec Forge
+Integration code and example artwork under Apache-2.0 except as noted below.
+
+The Agent Sprite Forge runtime at src/vendor/forge-runtime.mjs is unchanged.
+Copyright (c) 2026 0x0funky, MIT. See FORGE-LICENSE.txt.
+https://github.com/0x0funky/agent-sprite-forge/blob/b04eff2879d7197150dc0cc62ced638d3f0ddeb8/skills/video2dsprite/references/runtime/forge-runtime.mjs
+
+Pip and the jump package come from AnimSpec Arcade.
+https://github.com/Animspec/arcade/tree/1cd36ab6ede6214bd89f2d46b738c03ec740a057/studio/forge
+Pip originated in AnimSpec STEM Lab. https://github.com/Animspec/Stem
+The Sunwake test contributes its run, offer and guardian animation packages, lake road preview, map data and dusk planes. The terrain, props and parallax specifications adapt Agent Sprite Forge codeart2d examples at the same upstream revision under the MIT license. The included files are the subset for rendering and testing. Upstream QA and provenance paths inside the original manifests refer to the production workspaces.
+No soundtrack, full film or third-party game data is included.

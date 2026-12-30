@@ -1,0 +1,14 @@
+{
+  "name": "lantern-migration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node render.mjs",
+    "prepare-poses": "node prepare.mjs"
+  },
+  "dependencies": {
+    "@animspec/forge": "file:./animspec-forge-0.1.0.tgz",
+    "animspec": "1.1.1",
+    "@napi-rs/canvas": "1.0.11"
+  }
+}

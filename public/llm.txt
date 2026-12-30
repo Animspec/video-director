@@ -66,3 +66,9 @@ Each player includes a copyable planning exercise for [animspec-world](https://g
 - [Treatment and production contract](https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-director/references/treatment.md) describes sections, files, hashes and approvals.
 - [Project documentation](https://github.com/Animspec/video-director) covers setup, checks and limitations. The root project.json is an editor session. Build section projects separately with the assigned skills.
 - [AnimSpec engine](https://animspec.github.io/animspec/llms.txt) documents the deterministic renderer.
+
+## Directing pixel performances
+
+[The Lantern Migration](https://animspec.github.io/video-director/#watch-lantern) is a 24-second workflow study with an original instrumental score and sound captions. Pause at 4.25 seconds to inspect release from a moving palm or 16.75 seconds for contact with the beacon. [Plans and runnable source](https://github.com/Animspec/video-director/tree/main/examples/lantern)
+Use Director's route command per section. Classic uses native Pixel Sprite. Enhanced adds registered poses, timed contacts and an in-scene rehearsal. Cinematic adds cut and camera continuity. Forge remains optional. Use --forge never for native-only work. Read the [performance guide](https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-world/references/performance.md).
+Study Final Round for glove contact, Skybound Courier for a jump apex, Metro Justice for anticipation and Rune Bloom for the time between release and impact at https://animspec.github.io/arcade/enhanced/. Preserve the artist’s own silhouette and terms. A demonstration or an automated pass cannot grant production approval.

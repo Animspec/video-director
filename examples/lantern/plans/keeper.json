@@ -1,0 +1,128 @@
+{
+  "sheet": "../art/cast.png",
+  "columns": 4,
+  "rows": 4,
+  "width": 208,
+  "height": 176,
+  "pivot": [
+    104,
+    164
+  ],
+  "scale": 0.51,
+  "alpha": 124,
+  "loop": false,
+  "events": [
+    {
+      "name": "custom:release",
+      "atMs": 2250
+    }
+  ],
+  "frames": [
+    {
+      "cell": 0,
+      "hold": 950,
+      "anchor": [
+        169,
+        306
+      ],
+      "pins": {
+        "palm": [
+          217,
+          108
+        ]
+      }
+    },
+    {
+      "cell": 1,
+      "hold": 260,
+      "anchor": [
+        145,
+        306
+      ],
+      "pins": {
+        "palm": [
+          239,
+          182
+        ]
+      }
+    },
+    {
+      "cell": 2,
+      "hold": 280,
+      "anchor": [
+        173,
+        306
+      ],
+      "pins": {
+        "palm": [
+          264,
+          107
+        ]
+      }
+    },
+    {
+      "cell": 3,
+      "hold": 630,
+      "anchor": [
+        160,
+        306
+      ],
+      "pins": {
+        "palm": [
+          268,
+          80
+        ]
+      }
+    },
+    {
+      "cell": 4,
+      "hold": 130,
+      "anchor": [
+        164,
+        310
+      ],
+      "pins": {
+        "palm": [
+          258,
+          51
+        ]
+      }
+    },
+    {
+      "cell": 5,
+      "hold": 390,
+      "anchor": [
+        162,
+        310
+      ],
+      "pins": {
+        "palm": [
+          233,
+          19
+        ]
+      }
+    },
+    {
+      "cell": 6,
+      "hold": 360,
+      "anchor": [
+        163,
+        310
+      ],
+      "pins": {
+        "palm": [
+          242,
+          98
+        ]
+      }
+    },
+    {
+      "cell": 7,
+      "hold": 3200,
+      "anchor": [
+        162,
+        310
+      ]
+    }
+  ]
+}

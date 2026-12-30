@@ -894,3 +894,122 @@
     padding-top: 30px;
   }
 }
+
+.gd-beats,
+.gd-beats button,
+.gd-arcade-links a {
+  display: flex;
+  align-items: center;
+}
+.gd-beats {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.gd-beats button {
+  background: #22212b;
+  border: 1px solid #423d50;
+  min-height: 42px;
+  padding: 9px 14px;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gd-beats button span {
+  font-weight: 450;
+  color: #bab5cc;
+  font-variant-numeric: tabular-nums;
+}
+.gd-beats button[aria-pressed="true"],
+.gd-beats button:hover {
+  color: #e4d8ff;
+  border-color: var(--accent);
+  background: #35294d;
+}
+.gd-lantern p[aria-live] {
+  min-height: 4.7em;
+}
+.gd-levels {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  background: #1a1921;
+  border: 1px solid var(--edge);
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 18px;
+}
+.gd-levels p,
+.gd-levels blockquote {
+  line-height: 1.6;
+  color: var(--dim);
+  font-size: 16px;
+}
+.gd-levels blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 20px 0 0;
+  padding-left: 18px;
+  color: #eee8fc;
+}
+.gd-levels h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.gd-levels .gd-actions {
+  font-size: 14px;
+  margin-top: 20px;
+}
+.gd-arcade-links a {
+  width: 100%;
+  gap: 14px;
+  border-top: 1px solid #383542;
+  padding: 10px 0;
+  font-size: 16px;
+}
+.gd-arcade-links img {
+  width: 82px;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+}
+.gd-arcade-links small {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.gd-arcade-links svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 920px) {
+  .gd-levels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .gd-arcade-links img {
+    width: 66px;
+  }
+  .gd-beats button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .gd-lantern p[aria-live] {
+    min-height: 0;
+  }
+}
+.gd-lantern .gd-beats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gd-lantern .gd-beats button {
+  justify-content: space-between;
+}
+@media (max-width: 360px) {
+  .gd-lantern .gd-beats button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}

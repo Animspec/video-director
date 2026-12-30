@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "3.0",
+  "name": "wing",
+  "sourceSize": [
+    192,
+    192
+  ],
+  "sourceAnchor": [
+    118.0,
+    96.0
+  ],
+  "inputFrameSize": [
+    192,
+    192
+  ],
+  "sourceRect": [
+    0.0,
+    0.0,
+    192.0,
+    192.0
+  ],
+  "sourceRectFormat": "x,y,width,height",
+  "encodedSize": [
+    192,
+    192
+  ],
+  "contentSize": [
+    192,
+    192
+  ],
+  "encodedAnchor": [
+    118.0,
+    96.0
+  ],
+  "registration": {
+    "mode": "preserved",
+    "legacyMode": "preserved-source-canvas"
+  },
+  "fps": 11.164274322169058,
+  "fpsRational": "7000/627",
+  "frameCount": 7,
+  "durationSeconds": 0.627,
+  "loop": true,
+  "reviewStatus": "needs-visual-review",
+  "hitEvents": [],
+  "poster": {
+    "file": "wing-poster.png",
+    "bytes": 20058,
+    "sha256": "bd30b24ba58daa8b5dffa1bce70ff829981e726a371fa6ec40e052e4779690ee"
+  },
+  "fallback": {
+    "type": "png-atlas",
+    "cellSize": [
+      192,
+      192
+    ],
+    "pages": [
+      {
+        "file": "wing-atlas-00.png",
+        "bytes": 82761,
+        "sha256": "982e049b415e2a7e82430f23b3d1e674158f7dcff2c28b001690c90507418c9a",
+        "firstFrame": 0,
+        "frameCount": 7,
+        "columns": 7
+      }
+    ]
+  },
+  "qa": {
+    "status": "needs-visual-review",
+    "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+    "notProven": [
+      "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+      "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+      "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+      "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+    ],
+    "checks": [
+      {
+        "id": "opaque_key_px",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "outer_ring_spill_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "semitransparent_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "enclosed_key_pockets",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "blank_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "loop_seam_over_p95",
+        "value": 0.49703,
+        "threshold": 1.1,
+        "status": "pass"
+      },
+      {
+        "id": "selection_hashes",
+        "status": "pass",
+        "value": "39368467d8748db91768e34f84155c479ee8da931850a0a2124a726ab14eba66",
+        "threshold": null
+      },
+      {
+        "id": "registration",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "fps_cap",
+        "status": "pass",
+        "value": "7000/627",
+        "threshold": "60/1"
+      },
+      {
+        "id": "review_verdict",
+        "status": "needs-visual-review",
+        "value": null,
+        "threshold": "accepted"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "clean_000.png",
+        "sha256": "ba8a92937f3eef21f61f18d5f4ef00de60fc34870d027c1ea3e5f8edca940ab1",
+        "bytes": 20139
+      },
+      {
+        "path": "clean_001.png",
+        "sha256": "379fda55ebe2fc3fa7c731b5e2eb7f3ebf6fef1a22c90051681272d8cf4cdc82",
+        "bytes": 17421
+      },
+      {
+        "path": "clean_002.png",
+        "sha256": "e12acd5a0a2cfe13064249a6b58e68c7848126d9fb07e206732ee481d0608be1",
+        "bytes": 13282
+      },
+      {
+        "path": "clean_003.png",
+        "sha256": "246f0a3526e73287471d5675826af48c971b56868d26b99a080e34eabd823f8a",
+        "bytes": 17429
+      },
+      {
+        "path": "clean_004.png",
+        "sha256": "44f226de8ac78753553eb559f86e9e8d08af55628d408c02cbe014071d76af9d",
+        "bytes": 14217
+      },
+      {
+        "path": "clean_005.png",
+        "sha256": "e12acd5a0a2cfe13064249a6b58e68c7848126d9fb07e206732ee481d0608be1",
+        "bytes": 13282
+      },
+      {
+        "path": "clean_006.png",
+        "sha256": "379fda55ebe2fc3fa7c731b5e2eb7f3ebf6fef1a22c90051681272d8cf4cdc82",
+        "bytes": 17421
+      },
+      {
+        "path": "selection.json",
+        "sha256": "39368467d8748db91768e34f84155c479ee8da931850a0a2124a726ab14eba66",
+        "bytes": 865
+      }
+    ],
+    "outputs": [
+      {
+        "path": "wing-poster.png",
+        "sha256": "bd30b24ba58daa8b5dffa1bce70ff829981e726a371fa6ec40e052e4779690ee",
+        "bytes": 20058
+      },
+      {
+        "path": "wing-atlas-00.png",
+        "sha256": "982e049b415e2a7e82430f23b3d1e674158f7dcff2c28b001690c90507418c9a",
+        "bytes": 82761
+      }
+    ],
+    "tool": {
+      "name": "engine_export.py",
+      "version": "1.2.1"
+    },
+    "loopRequested": true,
+    "frameCount": 7,
+    "durationSeconds": 0.627,
+    "blankFrames": [],
+    "edgeTouchFrames": [],
+    "boundsBottomSpanPx": 36,
+    "boundsCenterXSpanPx": 13.5,
+    "seamPremultipliedMAE": 0.04563,
+    "adjacentMedianMAE": 0.072079,
+    "seamToMedianRatio": 0.633,
+    "adjacentMaxMAE": 0.093762,
+    "notes": [
+      "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+      "A similar first/last frame does not prove a seamless cycle or stable identity.",
+      "Airborne poses may legitimately change bottom position; review at runtime scale."
+    ],
+    "allowKeyResidue": false,
+    "keySource": "flag",
+    "seamReport": {
+      "frames": 7,
+      "seam": 11.907446,
+      "adjacent_median": 18.588211,
+      "adjacent_p95": 23.957221,
+      "adjacent_max": 24.048175,
+      "seam_over_median": 0.640591,
+      "seam_over_p95": 0.49703,
+      "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+    }
+  },
+  "inputFrames": [
+    {
+      "file": "clean_000.png",
+      "bytes": 20139,
+      "sha256": "ba8a92937f3eef21f61f18d5f4ef00de60fc34870d027c1ea3e5f8edca940ab1"
+    },
+    {
+      "file": "clean_001.png",
+      "bytes": 17421,
+      "sha256": "379fda55ebe2fc3fa7c731b5e2eb7f3ebf6fef1a22c90051681272d8cf4cdc82"
+    },
+    {
+      "file": "clean_002.png",
+      "bytes": 13282,
+      "sha256": "e12acd5a0a2cfe13064249a6b58e68c7848126d9fb07e206732ee481d0608be1"
+    },
+    {
+      "file": "clean_003.png",
+      "bytes": 17429,
+      "sha256": "246f0a3526e73287471d5675826af48c971b56868d26b99a080e34eabd823f8a"
+    },
+    {
+      "file": "clean_004.png",
+      "bytes": 14217,
+      "sha256": "44f226de8ac78753553eb559f86e9e8d08af55628d408c02cbe014071d76af9d"
+    },
+    {
+      "file": "clean_005.png",
+      "bytes": 13282,
+      "sha256": "e12acd5a0a2cfe13064249a6b58e68c7848126d9fb07e206732ee481d0608be1"
+    },
+    {
+      "file": "clean_006.png",
+      "bytes": 17421,
+      "sha256": "379fda55ebe2fc3fa7c731b5e2eb7f3ebf6fef1a22c90051681272d8cf4cdc82"
+    }
+  ],
+  "runtimeNotes": [
+    "Game logic owns hit timings, damage and root motion.",
+    "Packed MP4 has no native alpha; reconstruct RGB and alpha before displaying.",
+    "Keep sourceSize/sourceAnchor for world geometry when selecting smaller media.",
+    "Use the PNG poster until a decoded first frame exists; preload only current scene actions.",
+    "Packed halves are padded to even sizes: crop RGB at (0, 0, width, height) and alpha (red) at (halfWidth, 0, width, height).",
+    "durationsMs is the timeline; fps/fpsRational is the constant rate of the video transports."
+  ],
+  "sourceIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "durationsMs": [
+    98,
+    83,
+    65,
+    125,
+    100,
+    70,
+    86
+  ],
+  "loopPolicy": "cycle",
+  "events": [
+    {
+      "name": "custom:down",
+      "atMs": 246,
+      "frame": 3
+    }
+  ],
+  "sampling": "nearest",
+  "pixelArt": true,
+  "provenanceFile": "provenance.json",
+  "artSource": "host_image",
+  "placeholder": false
+}

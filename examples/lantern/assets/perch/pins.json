@@ -1,0 +1,49 @@
+{
+  "width": 180,
+  "height": 136,
+  "pivot": [
+    117,
+    120
+  ],
+  "duration": 2250,
+  "events": [],
+  "frames": [
+    {
+      "cell": 8,
+      "hold": 1320,
+      "pins": {},
+      "bounds": [
+        22.060000000000002,
+        57.02,
+        139.56,
+        121.41
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 9,
+      "hold": 540,
+      "pins": {},
+      "bounds": [
+        36.63000000000001,
+        75.82,
+        155.54,
+        125.17
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 10,
+      "hold": 390,
+      "pins": {},
+      "bounds": [
+        34.28,
+        50.91000000000001,
+        155.07,
+        121.41
+      ],
+      "touchesEdge": false
+    }
+  ],
+  "review": "needs-visual-review"
+}

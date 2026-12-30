@@ -1,0 +1,102 @@
+{
+  "width": 192,
+  "height": 192,
+  "pivot": [
+    118,
+    96
+  ],
+  "duration": 627,
+  "events": [
+    {
+      "name": "custom:down",
+      "atMs": 246
+    }
+  ],
+  "frames": [
+    {
+      "cell": 11,
+      "hold": 98,
+      "pins": {},
+      "bounds": [
+        27.519999999999996,
+        9.159999999999997,
+        151.28,
+        132.92000000000002
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 12,
+      "hold": 83,
+      "pins": {},
+      "bounds": [
+        34.8,
+        28.92,
+        159.6,
+        131.36
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 13,
+      "hold": 65,
+      "pins": {},
+      "bounds": [
+        31.679999999999993,
+        69.48,
+        159.07999999999998,
+        130.84
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 14,
+      "hold": 125,
+      "pins": {},
+      "bounds": [
+        33.75999999999999,
+        81.44,
+        171.04,
+        167.24
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 15,
+      "hold": 100,
+      "pins": {},
+      "bounds": [
+        29.599999999999994,
+        54.92,
+        158.04,
+        133.96
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 13,
+      "hold": 70,
+      "pins": {},
+      "bounds": [
+        31.679999999999993,
+        69.48,
+        159.07999999999998,
+        130.84
+      ],
+      "touchesEdge": false
+    },
+    {
+      "cell": 12,
+      "hold": 86,
+      "pins": {},
+      "bounds": [
+        34.8,
+        28.92,
+        159.6,
+        131.36
+      ],
+      "touchesEdge": false
+    }
+  ],
+  "review": "needs-visual-review"
+}

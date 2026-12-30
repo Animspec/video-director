@@ -1,0 +1,79 @@
+{
+ "videoSha256": "c45309c5cb75b596f32adc6f80fd324c3821a2152b88a1d0c12efd2699d35ba1",
+ "actual": {
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "frames": 576,
+  "audio": true
+ },
+ "flash": {
+  "pass": true,
+  "frames": 576,
+  "hits": [],
+  "method": "WCAG 2.2 SC 2.3.1 screening; 10-degree field taken as 1/3 x 1/3 of the frame; not a certification"
+ },
+ "staging": {
+  "frames": 576,
+  "pass": true,
+  "checks": [
+   {
+    "id": "palm",
+    "kind": "touch",
+    "samples": 54,
+    "failed": 0,
+    "peak": 0.5293757833524438,
+    "worstFrame": 71
+   },
+   {
+    "id": "boots",
+    "kind": "pin",
+    "samples": 108,
+    "failed": 0,
+    "peak": 0
+   },
+   {
+    "id": "lamp",
+    "kind": "touch",
+    "samples": 1,
+    "failed": 0,
+    "peak": 0
+   }
+  ]
+ },
+ "samples": [
+  0,
+  47,
+  48,
+  49,
+  82,
+  101,
+  102,
+  103,
+  155,
+  156,
+  157,
+  164,
+  246,
+  311,
+  312,
+  313,
+  329,
+  401,
+  402,
+  403,
+  411,
+  479,
+  480,
+  481,
+  493,
+  575
+ ],
+ "pages": [
+  "out/lantern.mp4.review-1.png",
+  "out/lantern.mp4.review-2.png"
+ ],
+ "issues": [],
+ "automatedPass": true,
+ "visualReview": "pending"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "video2dsprite.provenance.v1",
+  "tool": "engine_export.py",
+  "version": "1.2.1",
+  "params": {
+    "name": "keeper",
+    "formats": [
+      "png"
+    ],
+    "maxSide": 384,
+    "cropUnion": false,
+    "fps": null,
+    "loopPolicy": "oneshot",
+    "tiers": [],
+    "resampler": "nearest",
+    "pixelArt": true,
+    "key": null,
+    "keySource": "flag",
+    "allowKeyResidue": false,
+    "crfWebm": 28,
+    "crfPacked": 18,
+    "sourceSize": null,
+    "sourceAnchor": [
+      104.0,
+      164.0
+    ],
+    "actionPadding": null,
+    "tickExpansion": null,
+    "engineExport": "3.0.0"
+  },
+  "inputs": [
+    {
+      "path": "clean_000.png",
+      "sha256": "745f154267c482583cbdb9fba8c150fb8a4d9e72a61c4dbcf1a7d4e5f48e4e54",
+      "bytes": 27287,
+      "role": "frame"
+    },
+    {
+      "path": "clean_001.png",
+      "sha256": "7f0fcb4240e83e1229301cff8995a6f97b1078787de628821634f655b4edf765",
+      "bytes": 27600,
+      "role": "frame"
+    },
+    {
+      "path": "clean_002.png",
+      "sha256": "0db5ef2560172f1b8f72263099db720290df921bcff39dc2249b76908f5c7435",
+      "bytes": 27019,
+      "role": "frame"
+    },
+    {
+      "path": "clean_003.png",
+      "sha256": "912f7d5491b6e3a17e7a315eda6a455f11432a56a64a8c79c300bb273dc2c752",
+      "bytes": 26769,
+      "role": "frame"
+    },
+    {
+      "path": "clean_004.png",
+      "sha256": "8fccbc1d4eaf0cafa9fb00909bd488bb0317388c10d147357dab01326117b9ed",
+      "bytes": 28002,
+      "role": "frame"
+    },
+    {
+      "path": "clean_005.png",
+      "sha256": "0a38b24d684af0563662dc4e49f5cf2669c3bf3389e3b240d29916481e137948",
+      "bytes": 28073,
+      "role": "frame"
+    },
+    {
+      "path": "clean_006.png",
+      "sha256": "2d58dcdcb7f2fe2f91973cfb222f960806c88232b34e11a4d39f990005a33425",
+      "bytes": 27216,
+      "role": "frame"
+    },
+    {
+      "path": "clean_007.png",
+      "sha256": "1738ae8a542a02347825dd1c092a7e316e0cf62f4ddc065188fbef20f49c5318",
+      "bytes": 25708,
+      "role": "frame"
+    },
+    {
+      "path": "selection.json",
+      "sha256": "316bbe0c7067833462e99acd835d69c0e8c738956dfc0b94777e88d68977c157",
+      "bytes": 965,
+      "role": "selection"
+    }
+  ],
+  "inputDigest": "ed81f2f909c2a597ec209f0a4081ef5e0ab0039949d07acabe1bb73bbcb3863e",
+  "libraries": {
+    "forge_core": "1.2",
+    "forge_matte": "1.2",
+    "forge_av": "1"
+  },
+  "inputDirectory": "../../out/keeper/clean",
+  "selection": {
+    "schema": "forge-frame-selection/v2",
+    "start": 0,
+    "endExclusive": 8,
+    "status": null,
+    "method": null,
+    "loopPolicy": "oneshot",
+    "sha256": "316bbe0c7067833462e99acd835d69c0e8c738956dfc0b94777e88d68977c157"
+  }
+}

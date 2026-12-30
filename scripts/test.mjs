@@ -231,3 +231,47 @@ test("only published sample archives carry the guide's CC license", async () => 
   assert(!draft["CREDIT.txt"] && !draft["CC-BY-4.0.txt"]);
   assert(strFromU8(draft["README.md"]).includes("licensing.html"));
 });
+
+test("Lantern study publishes the reviewed film, six captions and reproducible cue points", async () => {
+  const { createHash } = await import("node:crypto");
+  const review = JSON.parse(readFileSync("examples/lantern/review.json"));
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync("public/examples/lantern.mp4"))
+      .digest("hex"),
+    review.videoSha256,
+  );
+  assert(review.automatedPass && review.flash.pass && review.staging.pass);
+  assert.equal(review.actual.frames, 576);
+  assert.equal(review.actual.fps, 24);
+  assert.equal(
+    readFileSync("public/examples/lantern.vtt", "utf8").match(/-->/g).length,
+    6,
+  );
+  const guide = readFileSync("src/Guide.tsx", "utf8");
+  for (const t of [2, 4.25, 6.5, 16.75]) {
+    assert(review.samples.includes(t * review.actual.fps));
+    assert(guide.replace(/\s/g, "").includes("[" + t + ","));
+  }
+  for (const id of ["round", "sky", "metro", "bloom"])
+    assert(readFileSync("public/examples/arcade-" + id + ".png").length);
+  if (process.env.SKILLS) {
+    const skills = resolve(process.env.SKILLS);
+    const cli = join(skills, "animspec-director/scripts/director.mjs");
+    const briefs = [...guide.matchAll(/brief:\s*"([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(briefs.length, 3);
+    for (const [i, brief] of briefs.entries()) {
+      const advice = JSON.parse(
+        execFileSync(process.execPath, [
+          cli,
+          "route",
+          brief,
+          "--skills",
+          skills,
+        ]),
+      );
+      assert.equal(advice.level, ["classic", "enhanced", "cinematic"][i]);
+      assert.equal(advice.skillInstalled, true);
+    }
+  }
+});

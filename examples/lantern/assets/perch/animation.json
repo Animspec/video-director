@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "3.0",
+  "name": "perch",
+  "sourceSize": [
+    180,
+    136
+  ],
+  "sourceAnchor": [
+    117.0,
+    120.0
+  ],
+  "inputFrameSize": [
+    180,
+    136
+  ],
+  "sourceRect": [
+    0.0,
+    0.0,
+    180.0,
+    136.0
+  ],
+  "sourceRectFormat": "x,y,width,height",
+  "encodedSize": [
+    180,
+    136
+  ],
+  "contentSize": [
+    180,
+    136
+  ],
+  "encodedAnchor": [
+    117.0,
+    120.0
+  ],
+  "registration": {
+    "mode": "preserved",
+    "legacyMode": "preserved-source-canvas"
+  },
+  "fps": 1.3333333333333333,
+  "fpsRational": "4/3",
+  "frameCount": 3,
+  "durationSeconds": 2.25,
+  "loop": false,
+  "reviewStatus": "needs-visual-review",
+  "hitEvents": [],
+  "poster": {
+    "file": "perch-poster.png",
+    "bytes": 9944,
+    "sha256": "061771862d3f9d58ba2dd207ffa0a30bdaeb04b1a7efddbbf52cd8a82290049e"
+  },
+  "fallback": {
+    "type": "png-atlas",
+    "cellSize": [
+      180,
+      136
+    ],
+    "pages": [
+      {
+        "file": "perch-atlas-00.png",
+        "bytes": 33147,
+        "sha256": "1ce1551a0d8614d44863587e021593e54046ef0314132ecd76852520de308c82",
+        "firstFrame": 0,
+        "frameCount": 3,
+        "columns": 3
+      }
+    ]
+  },
+  "qa": {
+    "status": "needs-visual-review",
+    "method": "engine_export package: forge_matte.matte_qa key-residue gate on every packaged source frame (alpha <= 16 cleared, D18; key from flag, D17); body-bounds and premultiplied seam diagnostics; selection, registration and review bound by sha256; forge_av encoders verify packet counts and keyframes; every encoded file is decoded completely",
+    "notProven": [
+      "Visual identity, contact and gait quality: a low seam ratio or stable bounds do not prove a seamless cycle or a planted foot.",
+      "Playback of the encoded files: run engine_export.py verify to decode them and compare them with the atlas, then validate_animation.py.",
+      "Browser, Safari, WebGL or iPhone playback, decoder throughput and memory on target devices.",
+      "Key-residue thresholds were set on one clip (report v2); unusual keys or costumes need a look."
+    ],
+    "checks": [
+      {
+        "id": "opaque_key_px",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "outer_ring_spill_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "semitransparent_fraction",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "enclosed_key_pockets",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "blank_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "selection_hashes",
+        "status": "pass",
+        "value": "431a0579271b3dc79be0b1501584a58d1827a70578c0473f6b0a4d243d5f33b2",
+        "threshold": null
+      },
+      {
+        "id": "registration",
+        "status": "skipped",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "id": "fps_cap",
+        "status": "pass",
+        "value": "4/3",
+        "threshold": "60/1"
+      },
+      {
+        "id": "review_verdict",
+        "status": "needs-visual-review",
+        "value": null,
+        "threshold": "accepted"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "clean_000.png",
+        "sha256": "6b6ce6afe65150565e37f0262bc0dead34083d01658296635317b6685a90c78e",
+        "bytes": 9999
+      },
+      {
+        "path": "clean_001.png",
+        "sha256": "cac585b54fad8713a9ffcbfb622b26f7c43e1d5569071989200ea8f63415a83d",
+        "bytes": 9653
+      },
+      {
+        "path": "clean_002.png",
+        "sha256": "9394817e7087e77b29127513b99588cc86c03197bbdc5b24208eebb1f169d9e9",
+        "bytes": 14123
+      },
+      {
+        "path": "selection.json",
+        "sha256": "431a0579271b3dc79be0b1501584a58d1827a70578c0473f6b0a4d243d5f33b2",
+        "bytes": 459
+      }
+    ],
+    "outputs": [
+      {
+        "path": "perch-poster.png",
+        "sha256": "061771862d3f9d58ba2dd207ffa0a30bdaeb04b1a7efddbbf52cd8a82290049e",
+        "bytes": 9944
+      },
+      {
+        "path": "perch-atlas-00.png",
+        "sha256": "1ce1551a0d8614d44863587e021593e54046ef0314132ecd76852520de308c82",
+        "bytes": 33147
+      }
+    ],
+    "tool": {
+      "name": "engine_export.py",
+      "version": "1.2.1"
+    },
+    "loopRequested": false,
+    "frameCount": 3,
+    "durationSeconds": 2.25,
+    "blankFrames": [],
+    "edgeTouchFrames": [],
+    "boundsBottomSpanPx": 3,
+    "boundsCenterXSpanPx": 15.5,
+    "seamPremultipliedMAE": 0.072467,
+    "adjacentMedianMAE": 0.062059,
+    "seamToMedianRatio": 1.168,
+    "adjacentMaxMAE": 0.070974,
+    "notes": [
+      "Bounds bottom is a contact-drift proxy, not a tracked foot/root.",
+      "A similar first/last frame does not prove a seamless cycle or stable identity.",
+      "Airborne poses may legitimately change bottom position; review at runtime scale."
+    ],
+    "allowKeyResidue": false,
+    "keySource": "flag"
+  },
+  "inputFrames": [
+    {
+      "file": "clean_000.png",
+      "bytes": 9999,
+      "sha256": "6b6ce6afe65150565e37f0262bc0dead34083d01658296635317b6685a90c78e"
+    },
+    {
+      "file": "clean_001.png",
+      "bytes": 9653,
+      "sha256": "cac585b54fad8713a9ffcbfb622b26f7c43e1d5569071989200ea8f63415a83d"
+    },
+    {
+      "file": "clean_002.png",
+      "bytes": 14123,
+      "sha256": "9394817e7087e77b29127513b99588cc86c03197bbdc5b24208eebb1f169d9e9"
+    }
+  ],
+  "runtimeNotes": [
+    "Game logic owns hit timings, damage and root motion.",
+    "Packed MP4 has no native alpha; reconstruct RGB and alpha before displaying.",
+    "Keep sourceSize/sourceAnchor for world geometry when selecting smaller media.",
+    "Use the PNG poster until a decoded first frame exists; preload only current scene actions.",
+    "Packed halves are padded to even sizes: crop RGB at (0, 0, width, height) and alpha (red) at (halfWidth, 0, width, height).",
+    "durationsMs is the timeline; fps/fpsRational is the constant rate of the video transports."
+  ],
+  "sourceIndices": [
+    0,
+    1,
+    2
+  ],
+  "durationsMs": [
+    1320,
+    540,
+    390
+  ],
+  "loopPolicy": "oneshot",
+  "events": [],
+  "sampling": "nearest",
+  "pixelArt": true,
+  "provenanceFile": "provenance.json",
+  "artSource": "host_image",
+  "placeholder": false
+}

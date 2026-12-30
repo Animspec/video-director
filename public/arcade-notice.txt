@@ -1,0 +1,41 @@
+AnimSpec Arcade
+Original artwork, site and scene code distributed under Apache-2.0, except for third-party material below.
+
+The kit in studio/kit is from AnimSpec Skills, commit 457a6ebb1ee2371d3016775b503f1390f1ce6cb3 (Apache-2.0).
+https://github.com/Animspec/animspec-skills/tree/457a6ebb1ee2371d3016775b503f1390f1ce6cb3/packages/kit/src
+public/consoles.js extracts the console constants and palette function from trailer.mjs for browser use.
+The gallery GIFs and stills in public/vocab come from AnimSpec docs/public/loops, commit 3d836f06800dbe7834b04d7245c13c008338972a, with stills extracted from frame one.
+https://github.com/Animspec/animspec (Apache-2.0, see public/NOTICE-animspec.txt)
+Pip appears in an original pixel interpretation of the AnimSpec STEM Lab mascot.
+https://github.com/Animspec/Stem
+Space Grotesk, Silkscreen and Press Start 2P are distributed under the SIL OFL. See the license files in public/fonts.
+
+Music excerpts by Kevin MacLeod (incompetech.com), used under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The Last Save — Dream Culture
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046
+Final Round — Digital Lemonade
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010
+Four Shades of Home — Fluidscape
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100393
+Each selection was trimmed, re-encoded, normalized, faded and mixed with sound effects synthesized using the AnimSpec chip kit. Retain the applicable credit, source, license link and change notice when redistributing any track or film.
+
+Rune Bloom uses a different excerpt from Dream Culture. Neon Relay uses a different excerpt from Digital Lemonade. The same CC BY 4.0 credits, URLs and editing notes above apply.
+public/games/kit/tiles-lib.mjs is a browser subset of the vendored AnimSpec Pixel Sprite code. Node-only helpers and unused drawing functions were removed. The palette experiment in public/games/cps.js is an original demonstration based on the CPS-1 color format. It is not a hardware emulator. Technical reference https://github.com/mamedev/mame/blob/master/src/mame/capcom/cps1_v.cpp#L2608-L2635
+
+Metro Justice uses Digital Lemonade and After Midnight uses Fluidscape under the same terms and editing notes above.
+Skybound Courier — Inspired by Kevin MacLeod, excerpt edited as above, CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022
+After Midnight uses the plasma, gridhorizon and tunnel drawing methods from AnimSpec 1.1.1 (Apache-2.0). The generated browser module adapts the canvas factory and helpers for this scene's grayscale inputs.
+
+Pip and the Last Light and the jump study use Agent Sprite Forge's unchanged forge-runtime.mjs (MIT). The source and download include the license and attribution.
+https://github.com/Animspec/arcade/blob/main/studio/forge/FORGE-LICENSE.txt
+
+Sunwake and The Tide Machine are original AnimSpec film studies. Pip comes from AnimSpec STEM Lab via the Arcade workshop. Both use Agent Sprite Forge by 0x0funky (MIT). Sunwake uses its runtime and adapts codeart2d terrain and parallax examples. The Tide Machine uses the optional AnimSpec Forge plugin. The instrumental scores were generated with OpenAI Sound for the films. The Tide Machine adds original synthesized effects. The software licenses do not separately license the films or their music.
+https://github.com/open-fighter-labs/agent-sprite-forge/tree/b04eff2879d7197150dc0cc62ced638d3f0ddeb8
+https://github.com/Animspec/forge
+
+Enhanced editions of Final Round, Skybound Courier, Metro Justice and Rune Bloom
+Original pose sheets and location art created with OpenAI image generation for Arcade. Pip, overlays, effects, clip staging and movement are authored in code. The Forge reference artwork is not redistributed.
+The films use AnimSpec 1.1.1 and @animspec/forge 0.1.0. The browser uses Agent Sprite Forge's MIT runtime, copyright (c) 2026 0x0funky. See studio/enhanced/FORGE-LICENSE.txt and the license in public/enhanced. The sound effects and flash screen use the AnimSpec Skills kit credited above.
+The films reuse the Arcade excerpts of Digital Lemonade (Final Round and Metro Justice), Inspired (Skybound Courier) and Dream Culture (Rune Bloom) by Kevin MacLeod. The CC BY 4.0 links, credits and editing notes above apply.

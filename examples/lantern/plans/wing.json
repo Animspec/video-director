@@ -1,0 +1,78 @@
+{
+  "sheet": "../art/cast.png",
+  "columns": 4,
+  "rows": 4,
+  "width": 192,
+  "height": 192,
+  "pivot": [
+    118,
+    96
+  ],
+  "scale": 0.52,
+  "alpha": 124,
+  "loop": true,
+  "events": [
+    {
+      "name": "custom:down",
+      "atMs": 246
+    }
+  ],
+  "frames": [
+    {
+      "cell": 11,
+      "hold": 98,
+      "anchor": [
+        199,
+        182
+      ]
+    },
+    {
+      "cell": 12,
+      "hold": 83,
+      "anchor": [
+        196,
+        165
+      ]
+    },
+    {
+      "cell": 13,
+      "hold": 65,
+      "anchor": [
+        189,
+        147
+      ]
+    },
+    {
+      "cell": 14,
+      "hold": 125,
+      "anchor": [
+        183,
+        135
+      ]
+    },
+    {
+      "cell": 15,
+      "hold": 100,
+      "anchor": [
+        194,
+        139
+      ]
+    },
+    {
+      "cell": 13,
+      "hold": 70,
+      "anchor": [
+        189,
+        147
+      ]
+    },
+    {
+      "cell": 12,
+      "hold": 86,
+      "anchor": [
+        196,
+        165
+      ]
+    }
+  ]
+}

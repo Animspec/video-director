@@ -1,0 +1,41 @@
+{
+  "sheet": "../art/cast.png",
+  "columns": 4,
+  "rows": 4,
+  "width": 180,
+  "height": 136,
+  "pivot": [
+    117,
+    120
+  ],
+  "scale": 0.47,
+  "alpha": 124,
+  "loop": false,
+  "events": [],
+  "frames": [
+    {
+      "cell": 8,
+      "hold": 1320,
+      "anchor": [
+        220,
+        236
+      ]
+    },
+    {
+      "cell": 9,
+      "hold": 540,
+      "anchor": [
+        196,
+        236
+      ]
+    },
+    {
+      "cell": 10,
+      "hold": 390,
+      "anchor": [
+        201,
+        236
+      ]
+    }
+  ]
+}
