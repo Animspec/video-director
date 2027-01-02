@@ -1500,7 +1500,8 @@ function Editor({ initial }: { initial: Project }) {
                 {issues.length ? <ChevronRight /> : <Download />}
               </button>
               <p className="note">
-                JSON and ZIP exports include imported images. OTIO keeps media offline. Render
+                JSON and ZIP exports include imported images. OTIO keeps media offline.{" "}
+                <a target="_blank" rel="noreferrer" href="./#editing">See the Kdenlive workflow</a>. Render
                 the final film with the{" "}
                 <a target="_blank" rel="noreferrer" href={director}>
                   AnimSpec skills

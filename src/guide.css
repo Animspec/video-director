@@ -1013,3 +1013,108 @@
     padding-inline: 7px;
   }
 }
+
+.gd-editing h2 {
+  margin: 14px 0 28px;
+}
+.gd-edit-grid,
+.gd-edit-paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.gd-edit-media {
+  aspect-ratio: 16/9;
+  background: #08080c;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+}
+.gd-edit-media :is(video, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gd-edit-bar,
+.gd-edit-bar [role="group"],
+.gd-edit-bar button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gd-edit-bar {
+  border-radius: 0 0 14px 14px;
+  padding: 11px 15px;
+  background: #21212a;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.gd-edit-bar button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-weight: 600;
+}
+.gd-edit-bar button:hover {
+  background: #393744;
+}
+.gd-edit-bar button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #1b1429;
+}
+.gd-editing h3 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -.65px;
+  line-height: 1.25;
+}
+.gd-editing p,
+.gd-editing small {
+  color: var(--dim);
+  display: block;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.gd-editing strong {
+  color: var(--text);
+}
+.gd-editing .gd-actions {
+  margin-top: 22px;
+  gap: 10px;
+}
+.gd-editing .gd-button {
+  padding-inline: 14px;
+}
+.gd-edit-paths {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-top: 36px;
+  padding-top: 30px;
+  border-top: 1px solid var(--edge);
+  font-size: 15px;
+}
+.gd-editing small {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+@media (max-width: 980px) {
+  .gd-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1100px) {
+  .gd-brand span { display: none; }
+}
+@media (min-width: 681px) and (max-width: 880px) {
+  .gd-nav, .gd-nav nav { gap: 11px; }
+  .gd-nav nav a { font-size: 12px; }
+  .gd .studio { padding-inline: 9px; }
+}
+@media (max-width: 680px) {
+  .gd-edit-paths { grid-template-columns: 1fr; }
+}

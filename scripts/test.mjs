@@ -298,3 +298,18 @@ test("OTIO returns timing and order without trusting art or carrying approvals",
   assert.throws(()=>applyTimeline(p,JSON.stringify(timeline)),/source trims/);
   assert.throws(()=>applyTimeline(blank(),JSON.stringify(timeline)),/original project/);
 });
+
+test("Director keeps a picture and sound edit in the desktop editor", () => {
+  const project = demo();
+  const timeline = exportTimeline(project);
+  const picture = timeline.tracks.children[0];
+  const sound = structuredClone(picture);
+  sound.kind = "Audio";
+  sound.name = "Sound";
+  for (const clip of sound.children) clip.metadata.animspec.id += "-audio";
+  timeline.tracks.children.push(sound);
+  assert.throws(() => applyTimeline(project, JSON.stringify(timeline)), /additional tracks/);
+  const instructions = readFileSync("public/llms.txt", "utf8");
+  assert.equal(readFileSync("public/llm.txt", "utf8"), instructions);
+  assert(instructions.includes("https://animspec.github.io/otio/#revision"));
+});

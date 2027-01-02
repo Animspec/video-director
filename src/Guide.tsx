@@ -654,6 +654,95 @@ function Workflow() {
     </section>
   );
 }
+const otioGuide = "https://animspec.github.io/otio/";
+const revisionBrief =
+  "Use animspec-editor on a copy of Catching Daylight. Add 2025 to shot four using revised.csv. Keep the other shots, narration, score, captions and 60-second duration locked. Flag any conflicting spoken claims. Compare the cuts at 00:36 and 00:40 and return the revised editable project with a change report.";
+
+function EditingSuite() {
+  const [view, setView] = useState<"Demo" | "Before" | "After">("Demo");
+  const before = view === "Before";
+  return (
+    <section id="editing" className="gd-section gd-width gd-editing" aria-labelledby="editing-title">
+      <div className="gd-tag"><Layers /> From storyboard to editing suite</div>
+      <h2 id="editing-title">The Last-Minute Revision</h2>
+      <div className="gd-edit-grid">
+        <div>
+          <div className="gd-edit-media">
+            {view === "Demo" ? (
+              <video
+                controls playsInline preload="none" crossOrigin="anonymous"
+                poster={otioGuide + "revision/editor.webp"}
+                src={otioGuide + "revision/revision.mp4"}
+                aria-label="The Last-Minute Revision in Kdenlive"
+              >
+                <track kind="captions" srcLang="en" label="English" src={otioGuide + "revision/revision.vtt"} />
+              </video>
+            ) : (
+              <img
+                src={before ? "./revision/original.webp" : "./revision/revised.webp"}
+                alt={before ? "Solar generation through 2024" : "Solar generation with the 2025 bar added"}
+              />
+            )}
+          </div>
+          <div className="gd-edit-bar">
+            <div role="group" aria-label="Watch the demo or compare frames at 36 seconds">
+              {(["Demo", "Before", "After"] as const).map(option => (
+                <button key={option} aria-pressed={view === option} onClick={() => setView(option)}>
+                  {option === "Demo" && <Play size={14} />} {option}
+                </button>
+              ))}
+            </div>
+            <span aria-live="polite">
+              {view === "Demo" ? "Kdenlive · 1:16" : "00:36 · " + (before ? "Through 2024" : "Through 2025")}
+            </span>
+          </div>
+        </div>
+        <div className="gd-edit-brief">
+          <h3>One new year of data. Same one-minute cut.</h3>
+          <p>
+            A producer needs the 2025 solar figures in <em>Catching Daylight</em>.
+            AnimSpec redraws the chart from a CSV. In Kdenlive, the editor replaces
+            shot four and keeps the other five shots, narration and score in place.
+          </p>
+          <p>
+            Select <strong>Before</strong> and <strong>After</strong> to compare the chart at 00:36.
+            At 00:40, both cuts return to the same shot.{" "}
+            <a href={otioGuide + "#revision"}>Watch both cuts <ArrowUpRight /></a>
+          </p>
+          <div className="gd-actions">
+            <a className="gd-button" href={otioGuide + "revision/Catching-Daylight.zip"} download>
+              <Download /> Project ZIP · 35 MB
+            </a>
+            <CopyButton value={revisionBrief} title="Copy edit prompt" />
+          </div>
+          <small>Includes both Kdenlive projects, OTIO timelines, footage, audio, captions and chart sources.</small>
+        </div>
+      </div>
+      <div className="gd-edit-paths">
+        <div>
+          <h3>Practice timing in the browser</h3>
+          <p>
+            Open <em>Beyond the Clouds</em> in the <a href={editor}>storyboard editor</a>.
+            Trim the compass shot from four seconds to two. Export an editorial timeline
+            to share the timing and keep the project JSON for the artwork.
+          </p>
+          <a href={otioGuide}>Explore the OpenTimelineIO guide <ArrowUpRight /></a>
+        </div>
+        <div>
+          <h3>Work with picture and sound</h3>
+          <p>
+            Unzip the project, open <strong>Original.kdenlive</strong> and save a copy.
+            In the Project Bin, replace <strong>04-trend.mp4</strong> with <strong>04-updated.mp4</strong>.
+            This linked project needs a desktop editor.
+          </p>
+          <a href={otioGuide + "#editors"}>Check editor compatibility <ArrowUpRight /></a>
+          <small>Kdenlive, Blender, Adobe Premiere, DaVinci Resolve and Avid Media Composer. Support varies by version.</small>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Resources() {
   return (
     <section id="tools" className="gd-section gd-width gd-tools">
@@ -1005,6 +1094,9 @@ function Lesson({ e }: { e: Example }) {
             <MonitorPlay />
             Storyboard editor
           </a>
+          {(e.id === "documentary" || e.id === "data-story") && (
+            <a href="#editing"><Layers /> The Last-Minute Revision</a>
+          )}
           <a href="#workflow">
             <BookOpen />
             Director workflow
@@ -1073,6 +1165,7 @@ export default function Guide() {
             <a href="#formats">Video formats</a>
             <a href="#watch-lantern">Scene studies</a>
             <a href="#workflow">How it works</a>
+            <a href="#editing">Editing</a>
             <a href="#tools">Resources</a>
           </nav>
           <a className="gd-button studio" href={editor}>
@@ -1121,6 +1214,7 @@ export default function Guide() {
           </section>
           <Formats />
           <Workflow />
+          <EditingSuite />
           <Resources />
         </>
       )}

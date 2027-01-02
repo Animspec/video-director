@@ -35,6 +35,12 @@ Each player includes a copyable planning exercise for [animspec-world](https://g
 - The MP4s are examples for review. Their timing can differ from the proposed storyboards. The automated flash screen is a check, not a certification.
 - The [Character Field Guide](https://animspec.github.io/character-guide/) covers character motion. Its Juno example is preview only.
 
+## From storyboard to editing suite
+
+[The Last-Minute Revision](https://animspec.github.io/video-director/#editing) shows a ten-second chart replacement in a one-minute documentary. Play the Kdenlive recording, compare the two frames at 00:36, then [download the editable project](https://animspec.github.io/otio/revision/Catching-Daylight.zip). Open it in Kdenlive. The source files, media credits and reuse terms are in the [OTIO example](https://github.com/Animspec/otio/tree/main/revision). Video Director streams the recording and captions from the OTIO site. The two stills in `public/revision/` are frames from the original and revised cuts at 36 seconds.
+
+For a producer's revision, send the current cut, source data, target shot ID and locked cues to [animspec-editor](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-editor). Compare the result with [the two full cuts](https://animspec.github.io/otio/#revision). For other desktop editors, check [version support](https://animspec.github.io/otio/#editors) before promising a handoff.
+
 ## Exchange a timeline
 
 In the [storyboard editor](https://animspec.github.io/video-director/?editor), save your editable JSON, then choose **Export project → Editorial timeline**. The .otio file contains 30 fps timing, persistent IDs and shot notes. Art stays in your original project. These clips are offline placeholders.
