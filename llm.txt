@@ -10,6 +10,10 @@
 
 Export an offline 30 fps .otio timeline under Export project. Keep the original project JSON for artwork and approvals. Open a revised single-track cut against that original using Open JSON or OTIO. Review order and duration before a new handoff. For multi-track work use [AnimSpec Editor](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-editor) with [AnimSpec OTIO](https://github.com/Animspec/otio).
 
+Use [Beyond the Clouds](https://animspec.github.io/otio/) for a first timing exercise. For a client revision, production handoff or recurring chart refresh, route the existing cut to animspec-editor. Give it the shot ID, approved data, rate, media and locked cues. Rebuild the affected asset with its specialist and check timing, captions and sound in a separate draft.
+
+[The Last-Minute Revision](https://animspec.github.io/video-director/#editing) shows the Kdenlive workflow. [Compare both cuts](https://animspec.github.io/otio/#revision) at 00:36 and 00:40. Open the [linked 24 fps project](https://animspec.github.io/otio/revision/Catching-Daylight.zip) in Kdenlive. The browser storyboard importer cannot accept its picture and sound tracks. [Check desktop editor versions](https://animspec.github.io/otio/#editors).
+
 ## Start here
 
 - [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Install the [public skills](https://github.com/Animspec/animspec-skills) to run commands locally.
