@@ -6,6 +6,10 @@
 
 [Licensing and reuse](https://animspec.github.io/video-director/licensing.html) covers Apache-2.0 code and CC BY 4.0 teaching material. Guide text, worksheets, original teaching artwork, the sample planning documents and the silent Porchlight study may be adapted commercially with attribution. Credit the creators, link the source and license, retain notices and describe changes. Juno is preview only. Exclude private work and branding. Respect third-party terms and keep separate credits with each asset. Do not apply these licenses to user uploads or original user work.
 
+## Editorial exchange
+
+Export an offline 30 fps .otio timeline under Export project. Keep the original project JSON for artwork and approvals. Open a revised single-track cut against that original using Open JSON or OTIO. Review order and duration before a new handoff. For multi-track work use [AnimSpec Editor](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-editor) with [AnimSpec OTIO](https://github.com/Animspec/otio).
+
 ## Start here
 
 - [Director Guide](https://animspec.github.io/video-director/) introduces the [workflow](https://animspec.github.io/video-director/#workflow) and [local setup](https://animspec.github.io/video-director/#setup). The site is public. Install the [public skills](https://github.com/Animspec/animspec-skills) to run commands locally.
