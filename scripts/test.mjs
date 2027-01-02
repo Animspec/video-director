@@ -275,3 +275,26 @@ test("Lantern study publishes the reviewed film, six captions and reproducible c
     }
   }
 });
+
+import { applyTimeline, exportTimeline } from "../src/editorial.ts";
+test("OTIO returns timing and order without trusting art or carrying approvals",()=>{
+  const p=demo();
+  p.boardApproval="locked";
+  p.shots[0].art="data:image/png;base64,AAAA";
+  const timeline=exportTimeline(p);
+  assert(!JSON.stringify(timeline).includes("base64"));
+  const clips=timeline.tracks.children[0].children;
+  clips[1].source_range.duration.value=60;
+  clips.reverse();
+  const revision=applyTimeline(p,JSON.stringify(timeline));
+  assert.equal(total(revision),28);
+  assert.equal(revision.shots.at(-1).art,p.shots[0].art);
+  assert.equal(revision.boardApproval,"");
+  assert.equal(p.boardApproval,"locked");
+  assert.equal(exportTimeline(revision).tracks.children[0].children[0].metadata.animspec.id,"director-6");
+  clips[0].source_range.duration.value=46;
+  assert.throws(()=>applyTimeline(p,JSON.stringify(timeline)),/0.1 second/);
+  clips[0].source_range.start_time.value=3;
+  assert.throws(()=>applyTimeline(p,JSON.stringify(timeline)),/source trims/);
+  assert.throws(()=>applyTimeline(blank(),JSON.stringify(timeline)),/original project/);
+});

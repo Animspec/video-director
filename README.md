@@ -35,6 +35,14 @@ Each player includes a copyable planning exercise for [animspec-world](https://g
 - The MP4s are examples for review. Their timing can differ from the proposed storyboards. The automated flash screen is a check, not a certification.
 - The [Character Field Guide](https://animspec.github.io/character-guide/) covers character motion. Its Juno example is preview only.
 
+## Exchange a timeline
+
+In the [storyboard editor](https://animspec.github.io/video-director/?editor), save your editable JSON, then choose **Export project → Editorial timeline**. The .otio file contains 30 fps timing, persistent IDs and shot notes. Art stays in your original project. These clips are offline placeholders.
+
+To try a revision, shorten the compass from four seconds to two by trimming its tail. Leave its source start at zero. With the original project open, select **Project menu → Open JSON or OTIO**. Confirm the switch to a new draft. The result runs 28 seconds. Check the timing before approving it. Keep the originals for both versions.
+
+This browser workflow accepts one offline picture track with existing shot IDs and metadata. Shots can move, shorten, lengthen or be omitted. Durations must fit 0.1 second steps from 0.5 to 600 seconds. Use the [OTIO CLI](https://github.com/Animspec/otio) and [Editor skill](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-editor) to inspect linked media, source trims, audio or markers. Complex effects and transitions require manual review. The local package in vendor was built with npm pack from @animspec/otio 0.1.0 under Apache-2.0.
+
 ## Try the storyboard editor
 
 Open [the editor](https://animspec.github.io/video-director/?editor) and press **Space** to play *Beyond the Clouds*. Try cutting the compass shot from four seconds to two, then replay the crossing. Switch to **Timeline** to see where each cut falls. Use the arrow keys to step through the shots. Drag thumbnails to change their order, or use the shot menu.

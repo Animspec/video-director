@@ -75,7 +75,7 @@ export const character = () => ({
   prop: "",
 });
 export type Character = ReturnType<typeof character>;
-export const shot = () => ({
+const newShot = () => ({
   name: "New shot",
   duration: 5,
   visual: "",
@@ -87,7 +87,8 @@ export const shot = () => ({
   cast: [] as number[],
   art: "",
 });
-export type Shot = ReturnType<typeof shot>;
+export type Shot = ReturnType<typeof newShot> & {editorId?: string};
+export const shot = (): Shot => newShot();
 export const blank = () => ({
   version: 1,
   title: "Untitled film",
@@ -444,6 +445,10 @@ export function readProject(text: string): Project {
   p.cast = raw.cast.map((c: any) => fields(character(), c));
   p.shots = raw.shots.map((s: Shot) => {
     const item = fields(shot(), s);
+    if (s.editorId !== undefined) {
+      check(typeof s.editorId === "string" && /^director-[a-z0-9-]+$/.test(s.editorId));
+      item.editorId = s.editorId;
+    }
     check(
       Number.isFinite(s.duration) && s.duration >= 0.5 && s.duration <= 600,
     );
@@ -468,5 +473,7 @@ export function readProject(text: string): Project {
       cast: s.cast,
     };
   });
+  const ids = p.shots.map((s, i) => s.editorId ?? "director-" + (i + 1));
+  check(new Set(ids).size === ids.length);
   return p;
 }

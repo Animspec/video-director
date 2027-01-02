@@ -1,3 +1,4 @@
+import { applyTimeline, exportTimeline, identify } from "./editorial.ts";
 import {
   useState,
   useEffect,
@@ -283,7 +284,7 @@ function Modal({
   );
 }
 function Editor({ initial }: { initial: Project }) {
-  const [p, setP] = useState(initial),
+  const [p, setP] = useState(() => identify(initial)),
     [tab, setTab] = useState(3),
     [time, setTime] = useState(0),
     [playing, play] = useState(false),
@@ -380,7 +381,9 @@ function Editor({ initial }: { initial: Project }) {
   const add = (copy = false) => {
     const arr = [...p.shots],
       n = copy ? i + 1 : length;
-    arr.splice(n, 0, copy ? { ...s, name: s.name + " copy" } : shot());
+    const next = copy ? { ...s, name: s.name + " copy" } : shot();
+    next.editorId = "director-" + crypto.randomUUID();
+    arr.splice(n, 0, next);
     revise(arr, n);
   };
   function toggle() {
@@ -393,7 +396,7 @@ function Editor({ initial }: { initial: Project }) {
     setModal(which);
   }
   function switchProject(data: Project) {
-    pending.current = data;
+    pending.current = identify(data);
     open("Switch project");
   }
   function replace() {
@@ -688,16 +691,19 @@ function Editor({ initial }: { initial: Project }) {
       <input
         hidden
         type="file"
-        accept=".json"
+        accept=".json,.otio"
         ref={importer}
         onChange={async (e) => {
           const f = e.target.files?.[0];
           e.target.value = "";
           if (!f) return;
+          const timeline = /\.otio$/i.test(f.name);
           try {
-            switchProject(readProject(await f.text()));
-          } catch {
-            toast("Choose a valid Video Director project.json file.");
+            if (f.size > 32 * 1024 * 1024 && timeline) throw Error("Use the OTIO CLI for files over 32 MB.");
+            const text = await f.text();
+            switchProject(timeline ? applyTimeline(p, text) : readProject(text));
+          } catch (error) {
+            toast(timeline && error instanceof Error ? error.message : "Choose a valid Video Director project.json file.");
           }
         }}
       />
@@ -732,7 +738,7 @@ function Editor({ initial }: { initial: Project }) {
                   }}
                 >
                   <FolderOpen />
-                  Open project JSON
+                  Open JSON or OTIO
                 </button>
                 <button
                   onClick={() => {
@@ -1457,6 +1463,19 @@ function Editor({ initial }: { initial: Project }) {
                 </span>
                 <Download />
               </button>
+              <button className="choice" onClick={() => {
+                try {
+                  save(caps(p.title) + ".otio", JSON.stringify(exportTimeline(p), null, 2));
+                  toast("Timeline downloaded");
+                  setModal("");
+                } catch { toast("Check shot IDs and durations before exporting."); }
+              }}>
+                <Film />
+                <span>Editorial timeline
+                  <small>OpenTimelineIO · 30 fps · Shot timing and notes only. Reopen against this project.</small>
+                </span>
+                <Download />
+              </button>
               <button className="choice" onClick={() => download(false)}>
                 <FileArchive />
                 <span>
@@ -1481,7 +1500,7 @@ function Editor({ initial }: { initial: Project }) {
                 {issues.length ? <ChevronRight /> : <Download />}
               </button>
               <p className="note">
-                Exports contain planning files and any imported images. Render
+                JSON and ZIP exports include imported images. OTIO keeps media offline. Render
                 the final film with the{" "}
                 <a target="_blank" rel="noreferrer" href={director}>
                   AnimSpec skills
